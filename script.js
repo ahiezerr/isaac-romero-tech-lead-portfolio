@@ -1,6 +1,7 @@
 const projects = [
   {
     title: "Document Management Platform",
+    description: "Organizes legal case files, generates documents from templates, and helps reviewers spot contract risks and query case records.",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · MAUI · EF Core",
@@ -36,6 +37,7 @@ const projects = [
   },
   {
     title: "AI-Assisted Quoting Platform",
+    description: "Turns plain-language orders into quotes by matching products to a catalog and applying pricing rules before confirmation.",
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
     stack: "Next.js · TypeScript · n8n · Qwen",
@@ -64,13 +66,27 @@ const projects = [
       ]
     ],
     screenshots: [
-      ["01 / Self-hosted n8n", "Production workflow showing validation, Qwen/Ollama interpretation, deterministic matching, and quote response.", "Endpoints are intentionally redacted; source workflow remains private.", "assets/screens/n8n-quoting-workflow.png", "Sanitized self-hosted n8n workflow for the AI-assisted quoting platform"],
-      ["02 / Workflow nodes", "Capture the complete workflow canvas: webhook, Qwen/Ollama interpretation, schema validation, Supabase catalog resolution, and quote creation.", "Keep credentials hidden and anonymize customer-specific node parameters"],
-      ["03 / Execution trace", "Capture one successful execution with structured intent, deterministic price rules, and the generated quote state.", "Use test data; hide request IDs, tokens, products, and prices"]
+      {
+        label: "n8n workflow canvas",
+        image: "assets/screens/quoting-n8n-canvas.png",
+        alt: "n8n canvas showing Qwen, deterministic matching, the confirmation branch, and the Edge Function that creates the quote.",
+        caption: "Qwen extracts the request. Deterministic matching resolves the product, and the confirmation branch calls the Edge Function to create the quote.",
+        width: 1245,
+        height: 491
+      },
+      {
+        label: "Successful live execution",
+        image: "assets/screens/quoting-n8n-success.jpg",
+        alt: "Live n8n output for two demo LED lights at MXN 125 each, totaling MXN 290 with tax and pending approval.",
+        caption: "With fictional data, the live workflow matched two items at MXN 125 each and saved a quote for MXN 290 including tax, pending approval.",
+        width: 645,
+        height: 294
+      }
     ]
   },
   {
     title: "Fiscal Document Automation",
+    description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · SOAP · XML",
@@ -106,6 +122,7 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
+    description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
     stack: "Web app · Stripe Connect · Webhooks",
@@ -145,9 +162,21 @@ const template = document.querySelector("#project-template");
 const projectList = document.querySelector("#project-list");
 
 function createScreens(project) {
-  return `<div class="screens-grid">${project.screenshots.map(([label, text, note, image, alt]) => `
-    <div class="screen-shot${image ? " has-image" : ""}">
-      ${image ? `<img src="${image}" alt="${alt}">` : ""}
+  if (project.screenshots.every((screen) => screen.image)) {
+    return `<div class="evidence-gallery">${project.screenshots.map((screen) => `
+      <figure class="evidence-figure">
+        <a href="${screen.image}" aria-label="View full-size image: ${screen.label}">
+          <img src="${screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="screen-label">${screen.label}</span>
+          <p>${screen.caption}</p>
+        </figcaption>
+      </figure>`).join("")}</div>`;
+  }
+
+  return `<div class="screens-grid">${project.screenshots.map(([label, text, note]) => `
+    <div class="screen-shot">
       <div class="screen-placeholder">
         <div>
           <span class="screen-label">${label}</span>
@@ -203,6 +232,7 @@ projects.forEach((project, index) => {
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
   fragment.querySelector(".project-title").textContent = project.title;
+  fragment.querySelector(".project-description").textContent = project.description;
   fragment.querySelector(".project-stack").textContent = project.stack;
   fragment.querySelector(".project-decision").textContent = project.decision;
 
