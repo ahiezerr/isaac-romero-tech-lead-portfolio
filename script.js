@@ -52,7 +52,7 @@ const projects = [
   },
   {
     title: "AI-Assisted Quoting Platform",
-    panelImage: "assets/screens/quoting-n8n-canvas.png",
+    panelImage: "assets/screens/quoting-live-client.png",
     description: "Turns plain-language orders into quotes by matching products to a catalog and applying pricing rules before confirmation.",
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
@@ -83,6 +83,14 @@ const projects = [
     ],
     links: [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
+      {
+        label: "Client portal",
+        image: "assets/screens/quoting-live-client.png",
+        alt: "Sanitized client portal showing a quote list, status filters, demo folio, and fictional total.",
+        caption: "Primary customer view for opening requests, filtering quote status, and reviewing totals or PDFs with demo identifiers.",
+        width: 1440,
+        height: 1000
+      },
       {
         label: "Quoting administration",
         image: "assets/screens/quoting-live-admin.png",
