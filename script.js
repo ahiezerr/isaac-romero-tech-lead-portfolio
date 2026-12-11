@@ -1,6 +1,6 @@
 const projects = [
   {
-    title: "ContractFlow DMS",
+    title: "Document Management Platform",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · MAUI · EF Core",
@@ -64,13 +64,13 @@ const projects = [
       ]
     ],
     screenshots: [
-      ["01 / Request composer", "Show a realistic natural-language request and the extracted structured preview.", "Replace real prices, SKUs, and customer names"],
-      ["02 / Catalog match", "Capture matched items, quantity normalization, and any unmatched exception state.", "Demonstrate the non-AI validation layer"],
-      ["03 / Quote review", "Show subtotal, customer adjustments, and confirmation in a clean review state.", "Use fictional pricing"]
+      ["01 / Self-hosted n8n", "Production workflow showing validation, Qwen/Ollama interpretation, deterministic matching, and quote response.", "Endpoints are intentionally redacted; source workflow remains private.", "assets/screens/n8n-quoting-workflow.png", "Sanitized self-hosted n8n workflow for the AI-assisted quoting platform"],
+      ["02 / Workflow nodes", "Capture the complete workflow canvas: webhook, Qwen/Ollama interpretation, schema validation, Supabase catalog resolution, and quote creation.", "Keep credentials hidden and anonymize customer-specific node parameters"],
+      ["03 / Execution trace", "Capture one successful execution with structured intent, deterministic price rules, and the generated quote state.", "Use test data; hide request IDs, tokens, products, and prices"]
     ]
   },
   {
-    title: "Tax Document Automation",
+    title: "Fiscal Document Automation",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · SOAP · XML",
@@ -139,49 +139,15 @@ const projects = [
       ["03 / Operations timeline", "Show order, payment, webhook, fulfillment, and refund states in sequence.", "Avoid live merchant information"]
     ]
   },
-  {
-    title: "LyricsRonin",
-    category: "Multiplatform product / offline UX",
-    color: "#74cdb8",
-    stack: ".NET MAUI · LRCLIB · Local storage",
-    decision: "The experience degrades gracefully: online search improves discovery, while downloaded lyric files, timestamps, manual offsets, and playback synchronization remain available offline.",
-    flowTitle: "Search, sync, adjust, and retain offline",
-    flowDescription: "A local-first mobile experience centered on time-aligned lyrics and user correction.",
-    steps: [
-      ["Search for lyrics", "Track metadata is used to discover synchronized content from LRCLIB."],
-      ["Read time-coded lyrics", "LRC content is parsed into timestamped lines for synchronized display."],
-      ["Adjust the offset", "The user corrects any global drift while the UI preserves a responsive playback experience."],
-      ["Persist locally", "Validated lyrics and synchronization settings are stored for offline use."],
-      ["Resume without a network", "A later session can load cached content and continue with the saved offset."]
-    ],
-    architecture: [
-      [
-        [".NET MAUI UI", "Search · playback · offset controls"],
-        ["Platform Services", "Files · lifecycle · storage"]
-      ],
-      [
-        ["Lyrics Domain", "LRC parsing · timing · sync", "emphasis"],
-        ["Local Repository", "Cache · preferences"]
-      ],
-      [
-        ["LRCLIB", "Online lyric discovery"],
-        ["Local LRC Files", "Offline content"]
-      ]
-    ],
-    screenshots: [
-      ["01 / Search results", "Show query, result matching, and synchronized-lyrics availability.", "Use public-domain or permission-safe song metadata"],
-      ["02 / Synchronized player", "Capture current line, previous and next lines, and a timestamp marker.", "Prefer a short fictional lyric set for publication"],
-      ["03 / Offset & offline", "Show manual timing adjustment and confirmation that a lyric was saved locally.", "Do not expose local device paths"]
-    ]
-  }
 ];
 
 const template = document.querySelector("#project-template");
 const projectList = document.querySelector("#project-list");
 
 function createScreens(project) {
-  return `<div class="screens-grid">${project.screenshots.map(([label, text, note]) => `
-    <div class="screen-shot">
+  return `<div class="screens-grid">${project.screenshots.map(([label, text, note, image, alt]) => `
+    <div class="screen-shot${image ? " has-image" : ""}">
+      ${image ? `<img src="${image}" alt="${alt}">` : ""}
       <div class="screen-placeholder">
         <div>
           <span class="screen-label">${label}</span>

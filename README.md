@@ -26,10 +26,10 @@ python -m http.server 8000
 Place sanitized images in `assets/screens/`, then replace the corresponding `.screen-placeholder` generated in `script.js` with an image element:
 
 ```html
-<img src="assets/screens/contractflow-workspace.webp" alt="Sanitized ContractFlow matter workspace">
+<img src="assets/screens/document-management-workspace.webp" alt="Sanitized document management workspace">
 ```
 
-Preferred format: WebP, 1600 × 1000 or larger, under 300 KB where practical.
+Preferred format: WebP, 1600 × 1000 or larger, under 300 KB where practical. Before publishing, redact internal hosts, request identifiers, credentials, customer names, and pricing.
 
 ## GitHub Pages
 
