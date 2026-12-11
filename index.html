@@ -12,12 +12,33 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14m0 0 6-6m-6 6-6-6"/>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6"/>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M14 5h5v5m0-5-9 9"/>
+        <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14"/>
+      </symbol>
+    </svg>
     <header class="site-header">
       <a class="brand" href="#top">Isaac Romero</a>
       <span>.NET Technical Lead</span>
       <nav aria-label="Primary navigation">
         <a href="#work">Evidence index</a>
-        <a href="https://www.linkedin.com/in/ahiezerr/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="icon-link" href="https://www.linkedin.com/in/ahiezerr/" target="_blank" rel="noreferrer">
+          LinkedIn
+          <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+        </a>
       </nav>
     </header>
 
@@ -28,7 +49,10 @@
           <div class="hero-copy">
             <h1 id="hero-title">Four systems.<br>Four architectural decisions.</h1>
             <p class="hero-description">A focused record of how I connect enterprise systems, contain AI uncertainty, and turn complex workflows into dependable delivery.</p>
-            <a class="button button-primary" href="#work">Open the dossier <span>↓</span></a>
+            <a class="button button-primary" href="#work">
+              Open the dossier
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+            </a>
           </div>
           <aside class="evidence-index" aria-label="Evidence index">
             <div class="index-header">
@@ -65,14 +89,20 @@
       <section class="cta-section">
         <p class="eyebrow">Available for technical leadership</p>
         <h2>From boundary design<br><span>to production delivery.</span></h2>
-        <a class="button button-light" href="https://www.linkedin.com/in/ahiezerr/" target="_blank" rel="noreferrer">Contact on LinkedIn <span>↗</span></a>
+        <a class="button button-light" href="https://www.linkedin.com/in/ahiezerr/" target="_blank" rel="noreferrer">
+          Contact on LinkedIn
+          <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+        </a>
       </section>
     </main>
 
     <footer>
       <span>© <span id="year"></span> Isaac Romero</span>
       <span>Sanitized evidence only. Product repositories remain private.</span>
-      <a href="#top">Back to top ↑</a>
+      <a class="icon-link" href="#top">
+        Back to top
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+      </a>
     </footer>
 
     <template id="project-template">
@@ -85,7 +115,10 @@
             <span class="project-description"></span>
           </span>
           <span class="project-stack"></span>
-          <span class="project-toggle" aria-hidden="true"><span></span><span></span></span>
+          <span class="project-toggle" aria-hidden="true">
+            <svg class="icon icon-plus"><use href="#icon-plus"></use></svg>
+            <svg class="icon icon-minus"><use href="#icon-minus"></use></svg>
+          </span>
         </button>
         <div class="project-panel" hidden>
           <div class="view-tabs" role="tablist" aria-label="Project evidence views">

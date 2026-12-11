@@ -26,6 +26,19 @@ button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.icon-link { display: inline-flex; align-items: center; gap: 8px; }
+.icon-link .icon { width: 16px; height: 16px; }
 
 .site-header, main, footer { position: relative; }
 .site-header {
@@ -174,11 +187,12 @@ h1 {
 .project-title { font-size: clamp(22px, 2.5vw, 32px); letter-spacing: -.025em; font-weight: 500; }
 .project-description { max-width: 520px; color: var(--secondary); font-size: 13px; line-height: 1.5; }
 .project-stack { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; line-height: 16px; text-align: right; }
-.project-toggle { position: relative; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 4px; }
-.project-toggle span { position: absolute; top: 15px; left: 9px; width: 12px; height: 1px; background: var(--secondary); transition: transform 160ms ease; }
-.project-toggle span:last-child { transform: rotate(90deg); }
+.project-toggle { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 4px; }
+.project-toggle .icon { grid-area: 1 / 1; width: 15px; height: 15px; color: var(--secondary); transition: opacity 160ms ease, transform 160ms ease; }
+.project-toggle .icon-minus { opacity: 0; transform: rotate(-90deg); }
 .project-card.is-open .project-toggle { background: var(--surface); }
-.project-card.is-open .project-toggle span:last-child { transform: rotate(0); }
+.project-card.is-open .project-toggle .icon-plus { opacity: 0; transform: rotate(90deg); }
+.project-card.is-open .project-toggle .icon-minus { opacity: 1; transform: rotate(0); }
 .project-summary:hover .project-title { color: var(--accent); }
 
 .project-panel { padding: 0 0 56px 76px; animation: reveal 240ms ease; }
