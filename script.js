@@ -92,6 +92,14 @@ const projects = [
         height: 1000
       },
       {
+        label: "AI quote chat",
+        image: "assets/screens/quoting-live-chat.png",
+        alt: "Sanitized client quote chat showing a fictional request interpreted into structured materials and a human-review result.",
+        caption: "The customer describes materials in natural language; the AI extracts quantities and products before deterministic catalog rules and human review.",
+        width: 1440,
+        height: 1000
+      },
+      {
         label: "Quoting administration",
         image: "assets/screens/quoting-live-admin.png",
         alt: "Sanitized live administration dashboard for the AI-assisted quoting platform, with organization branding replaced.",
