@@ -30,7 +30,11 @@ const projects = [
         ["AI Providers", "OpenAI · Claude · Gemini"]
       ]
     ],
-    links: [[0, 2], [1, 2], [2, 4], [3, 4], [3, 5]],
+    architectureGroups: [
+      ["Experience surfaces", "Web and hybrid clients share the same application contract"],
+      ["Protected application boundary", "Services own authorization, templates, audit, and read-only MCP access"],
+      ["Data and intelligence", "EF-backed persistence stores truth while providers only propose analysis"]
+    ],
     screenshots: [
       {
         label: "Live document workspace",
@@ -81,7 +85,11 @@ const projects = [
         ["Edge Functions", "Controlled business operations"]
       ]
     ],
-    links: [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],
+    architectureGroups: [
+      ["Customer contract", "The web client submits typed quote intent to orchestration"],
+      ["Controlled interpretation", "n8n validates the workflow and Qwen only extracts structured intent"],
+      ["Business systems", "Supabase and Edge Functions own catalog, pricing, and quote state"]
+    ],
     screenshots: [
       {
         label: "Client portal",
@@ -156,7 +164,11 @@ const projects = [
         ["Local Persistence", "Requests · package state · metadata"]
       ]
     ],
-    links: [[0, 3], [1, 3], [3, 2], [2, 4], [3, 5]],
+    architectureGroups: [
+      ["Operator surfaces", "The UI and API expose requests, state, and import review"],
+      ["Controlled integration", "Dedicated services isolate signing, SOAP polling, and XML normalization"],
+      ["External and persistent systems", "SAT supplies records while local persistence keeps request history"]
+    ],
     screenshots: [
       {
         label: "Monthly fiscal dashboard",
@@ -207,7 +219,11 @@ const projects = [
         ["Stripe Webhooks", "Signed asynchronous events"]
       ]
     ],
-    links: [[0, 2], [1, 2], [0, 3], [2, 4], [3, 4], [3, 5]],
+    architectureGroups: [
+      ["Customer and operations", "Ordering and restaurant operations share the same domain state"],
+      ["Domain and payment boundary", "The order aggregate reconciles participant balances with Stripe events"],
+      ["State and delivery events", "Persistence records audit state and signed webhooks drive transitions"]
+    ],
     screenshots: [
       {
         label: "Live cart and delivery choice",
@@ -313,45 +329,37 @@ function node([name, detail, emphasis]) {
 }
 
 function createArchitecture(project) {
-  const positions = [
-    [250, 76],
-    [750, 76],
-    [250, 204],
-    [750, 204],
-    [250, 332],
-    [750, 332]
-  ];
-  const paths = project.links.map(([from, to]) => {
-    const [fromX, fromY] = positions[from];
-    const [toX, toY] = positions[to];
-    const sameRow = Math.abs(toY - fromY) < 10;
-    if (sameRow) {
-      const leftToRight = toX > fromX;
-      const startX = fromX + (leftToRight ? 110 : -110);
-      const endX = toX + (leftToRight ? -110 : 110);
-      return `M ${startX} ${fromY} H ${endX}`;
-    }
-
-    const startY = fromY + 42;
-    const endY = toY - 42;
-    const middleY = Math.round((startY + endY) / 2);
-    return `M ${fromX} ${startY} V ${middleY} H ${toX} V ${endY}`;
-  });
-
   return `
-    <div class="architecture-board" aria-label="${project.title} architecture diagram">
-      <svg class="architecture-connectors" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <marker id="arrow-${project.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
-            <path d="M 0 0 L 8 4 L 0 8 z"></path>
-          </marker>
-        </defs>
-        ${paths.map((path) => `<path class="architecture-connector" d="${path}" marker-end="url(#arrow-${project.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()})"></path>`).join("")}
-      </svg>
-      <div class="architecture-layer">${project.architecture[0].map(node).join("")}</div>
-      <div class="architecture-layer">${project.architecture[1].map(node).join("")}</div>
-      <div class="architecture-layer">${project.architecture[2].map(node).join("")}</div>
-      <span class="architecture-caption">Conceptual view · sanitized for publication</span>
+    <div class="architecture-map" aria-label="${project.title} architecture communities">
+      <header class="architecture-map-header">
+        <div>
+          <p class="architecture-overline">System communities</p>
+          <h3>Read the boundary first</h3>
+        </div>
+        <p>Each cluster names a responsibility. Order matters; connecting lines do not.</p>
+      </header>
+      <div class="architecture-communities">
+        ${project.architecture.map((group, index) => `
+          <section class="architecture-community architecture-community-${index + 1}">
+            <header class="architecture-community-header">
+              <span class="architecture-community-index">${String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h4>${project.architectureGroups[index][0]}</h4>
+                <p>${project.architectureGroups[index][1]}</p>
+              </div>
+            </header>
+            <div class="architecture-community-nodes">
+              ${group.map(node).join("")}
+            </div>
+          </section>
+        `).join("")}
+      </div>
+      <footer class="architecture-map-footer">
+        <span>Direction</span>
+        <p>Experience / protected logic / state and external systems</p>
+        <span>View</span>
+        <p>Conceptual · sanitized</p>
+      </footer>
     </div>`;
 }
 
