@@ -178,7 +178,7 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
-    panelImage: "assets/panels/ordering-payments.png",
+    panelImage: "assets/screens/ordering-live-menu.png",
     description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
@@ -210,20 +210,20 @@ const projects = [
     links: [[0, 2], [1, 2], [0, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
       {
-        label: "Shared order",
-        image: "assets/screens/ordering-shared-cart.png",
-        alt: "Fictional shared restaurant order with participant-level payment state.",
-        caption: "A sanitized participant split shows item ownership and pending payments before checkout.",
-        width: 1400,
-        height: 850
+        label: "Live cart and delivery choice",
+        image: "assets/screens/ordering-live-cart.png",
+        alt: "Sanitized live order cart with a demo product, subtotal, pickup or delivery selection, and payment continuation.",
+        caption: "The customer reviews the order, chooses pickup or delivery, and reaches the payment boundary with sanitized product and price data.",
+        width: 1440,
+        height: 1000
       },
       {
-        label: "Payment reconciliation",
-        image: "assets/screens/ordering-payment-timeline.png",
-        alt: "Fictional payment event timeline with verified webhook and idempotent retry.",
-        caption: "Checkout, signed webhook, confirmation, and fulfillment are displayed as separate observable events.",
-        width: 1400,
-        height: 850
+        label: "Stripe checkout sandbox",
+        image: "assets/screens/ordering-live-stripe.png",
+        alt: "Sanitized Stripe Checkout sandbox with demo email, restaurant, amount, and empty card fields.",
+        caption: "Stripe Checkout is opened in test mode before card entry; no live payment is created or completed.",
+        width: 1440,
+        height: 1000
       }
     ]
   },
