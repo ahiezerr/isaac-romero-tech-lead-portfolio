@@ -1,6 +1,7 @@
 const projects = [
   {
-    title: "ContractFlow DMS",
+    title: "Legal Document & Case Management",
+    description: "Organizes legal case files, generates documents from templates, and helps reviewers spot contract risks and query case records.",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · MAUI · EF Core",
@@ -36,6 +37,7 @@ const projects = [
   },
   {
     title: "AI-Assisted Quoting Platform",
+    description: "Turns plain-language orders into quotes by matching products to a catalog and applying pricing rules before confirmation.",
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
     stack: "Next.js · TypeScript · n8n · Qwen",
@@ -84,6 +86,7 @@ const projects = [
   },
   {
     title: "Tax Document Automation",
+    description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · SOAP · XML",
@@ -119,6 +122,7 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
+    description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
     stack: "Web app · Stripe Connect · Webhooks",
@@ -153,7 +157,8 @@ const projects = [
     ]
   },
   {
-    title: "LyricsRonin",
+    title: "Offline Lyrics & Playback Sync",
+    description: "Finds time-coded lyrics, synchronizes them with playback, and saves lyrics and timing adjustments for offline use.",
     category: "Multiplatform product / offline UX",
     color: "#74cdb8",
     stack: ".NET MAUI · LRCLIB · Local storage",
@@ -263,6 +268,7 @@ projects.forEach((project, index) => {
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
   fragment.querySelector(".project-title").textContent = project.title;
+  fragment.querySelector(".project-description").textContent = project.description;
   fragment.querySelector(".project-stack").textContent = project.stack;
   fragment.querySelector(".project-decision").textContent = project.decision;
 
