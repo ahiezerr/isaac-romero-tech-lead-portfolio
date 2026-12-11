@@ -2,7 +2,7 @@ const projects = [
   {
     title: "ContractFlow DMS",
     category: "Document intelligence / regulated workflow",
-    color: "#66f2d2",
+    color: "#74cdb8",
     stack: ".NET 10 · Blazor · MAUI · EF Core",
     decision: "The AI layer proposes analysis and fields, but the application validates citations, limits data access, records activity, and keeps a human approval step before any consequential change.",
     flowTitle: "From document intake to reviewable output",
@@ -37,7 +37,7 @@ const projects = [
   {
     title: "AI-Assisted Quoting Platform",
     category: "AI orchestration / commercial workflow",
-    color: "#9e82ff",
+    color: "#74cdb8",
     stack: "Next.js · TypeScript · n8n · Qwen",
     decision: "The model interprets a request and returns structured intent. Catalog matching, pricing rules, customer conditions, and quote creation stay deterministic inside the application and Supabase.",
     flowTitle: "Intent in, governed quote out",
@@ -72,7 +72,7 @@ const projects = [
   {
     title: "Tax Document Automation",
     category: "Enterprise integration / fiscal compliance",
-    color: "#ff9e66",
+    color: "#74cdb8",
     stack: ".NET 10 · Blazor · SOAP · XML",
     decision: "Sensitive credentials are kept inside the authentication boundary. Download requests, SAT status polling, XML parsing, and import steps are separate operations so each can be retried and audited.",
     flowTitle: "Authenticated request to usable tax data",
@@ -107,7 +107,7 @@ const projects = [
   {
     title: "Restaurant Ordering & Payments",
     category: "Transactional platform / payments",
-    color: "#f6d365",
+    color: "#74cdb8",
     stack: "Web app · Stripe Connect · Webhooks",
     decision: "The UI never declares a payment successful. Stripe-signed webhooks reconcile the payment state, while order, participant, refund, and payout concerns remain explicit domain operations.",
     flowTitle: "Shared cart to reconciled payment",
@@ -142,7 +142,7 @@ const projects = [
   {
     title: "LyricsRonin",
     category: "Multiplatform product / offline UX",
-    color: "#58a6ff",
+    color: "#74cdb8",
     stack: ".NET MAUI · LRCLIB · Local storage",
     decision: "The experience degrades gracefully: online search improves discovery, while downloaded lyric files, timestamps, manual offsets, and playback synchronization remain available offline.",
     flowTitle: "Search, sync, adjust, and retain offline",
