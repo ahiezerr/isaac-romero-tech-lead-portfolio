@@ -114,6 +114,14 @@ const projects = [
         caption: "Qwen extracts the request. Deterministic matching resolves the product, and the confirmation branch calls the Edge Function to create the quote.",
         width: 1245,
         height: 491
+      },
+      {
+        label: "Generated quote",
+        image: "assets/screens/quoting-live-quote.png",
+        alt: "Sanitized generated quote showing demo products, quantities, unit prices, subtotal, tax, total, and delivery state.",
+        caption: "Final customer view after confirmation: the quote is pending vendor approval and preserves clear product, tax, and total breakdowns.",
+        width: 1440,
+        height: 1000
       }
     ]
   },
