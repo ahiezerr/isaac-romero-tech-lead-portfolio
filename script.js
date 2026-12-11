@@ -84,12 +84,12 @@ const projects = [
     links: [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
       {
-        label: "Request interpretation",
-        image: "assets/screens/quoting-request.png",
-        alt: "Sanitized request preview showing natural-language intent resolved into a constrained quote request.",
-        caption: "A fictional request demonstrates how language is normalized before deterministic catalog matching.",
-        width: 1400,
-        height: 850
+        label: "Quoting administration",
+        image: "assets/screens/quoting-live-admin.png",
+        alt: "Sanitized live administration dashboard for the AI-assisted quoting platform, with organization branding replaced.",
+        caption: "Primary product view for requests, quotes, products, branches, price tiers, and operational follow-up.",
+        width: 1440,
+        height: 1000
       },
       {
         label: "n8n workflow canvas",
