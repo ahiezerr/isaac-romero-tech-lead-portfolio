@@ -1,7 +1,7 @@
 const projects = [
   {
     title: "Document Management Platform",
-    panelImage: "assets/panels/document-management.png",
+    panelImage: "assets/screens/document-live-dashboard.png",
     description: "Organizes legal case files, generates documents from templates, and helps reviewers spot contract risks and query case records.",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
@@ -32,9 +32,30 @@ const projects = [
     ],
     links: [[0, 2], [1, 2], [2, 4], [3, 4], [3, 5]],
     screenshots: [
-      ["01 / Main workspace", "Show a matter dashboard with all names, addresses, document numbers, and client data masked.", "Recommended: 1600 × 1000 · mask personal and client fields"],
-      ["02 / Contract analysis", "Capture one clause, its risk classification, and the suggested revision with source text visible.", "Use a fictional contract"],
-      ["03 / MCP audit view", "Show a natural-language question, validated access scope, and the audit result—not internal endpoints.", "Never expose connection strings or queries with real identifiers"]
+      {
+        label: "Live document workspace",
+        image: "assets/screens/document-live-dashboard.png",
+        alt: "Sanitized live document dashboard with document status and deadline tracking.",
+        caption: "A real pilot workspace with account and environment identifiers replaced by generic labels.",
+        width: 1440,
+        height: 1000
+      },
+      {
+        label: "AI provider configuration",
+        image: "assets/screens/document-live-api-key.png",
+        alt: "Sanitized AI provider configuration showing Claude, Gemini, OpenAI, token limits, save and connection verification.",
+        caption: "Provider selection, app-wide token limits, and connection actions with every API key displayed as REDACTED.",
+        width: 1440,
+        height: 1000
+      },
+      {
+        label: "Contract review demo",
+        image: "assets/screens/document-risk-review.png",
+        alt: "Fictional contract risk review with clauses, severity, source verification, and approval state.",
+        caption: "A sanitized demo showing risk classification and the human review step without client documents.",
+        width: 1400,
+        height: 850
+      }
     ]
   },
   {
@@ -70,6 +91,14 @@ const projects = [
     ],
     links: [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
+      {
+        label: "Request interpretation",
+        image: "assets/screens/quoting-request.png",
+        alt: "Sanitized request preview showing natural-language intent resolved into a constrained quote request.",
+        caption: "A fictional request demonstrates how language is normalized before deterministic catalog matching.",
+        width: 1400,
+        height: 850
+      },
       {
         label: "n8n workflow canvas",
         image: "assets/screens/quoting-n8n-canvas.png",
@@ -121,9 +150,30 @@ const projects = [
     ],
     links: [[0, 3], [1, 3], [3, 2], [2, 4], [3, 5]],
     screenshots: [
-      ["01 / Download request", "Show a fictional RFC, selected period, document type, and the submitted request state.", "Mask RFC and never show e.firma material"],
-      ["02 / Status tracking", "Capture the request lifecycle: requested, processing, ready, and completed or failed.", "Use non-production request IDs"],
-      ["03 / XML review", "Show imported invoice metadata with issuer, amount, UUID, and status fields sanitized.", "Use generated sample CFDI data"]
+      {
+        label: "Bulk download requests",
+        image: "assets/screens/fiscal-downloads.png",
+        alt: "Fictional fiscal bulk-download dashboard with recoverable request states.",
+        caption: "Sanitized demo of tracked provider requests, package state, and validated XML counts.",
+        width: 1400,
+        height: 850
+      },
+      {
+        label: "Recoverable request timeline",
+        image: "assets/screens/fiscal-status.png",
+        alt: "Fictional fiscal request timeline from authentication through import.",
+        caption: "Authentication, request, polling, validation, and import are shown as independent retryable stages.",
+        width: 1400,
+        height: 850
+      },
+      {
+        label: "XML metadata review",
+        image: "assets/screens/fiscal-xml-review.png",
+        alt: "Fictional XML records with amounts and identifiers marked as demo data.",
+        caption: "A sanitized review screen uses generated invoice metadata and explicitly fictional identifiers.",
+        width: 1400,
+        height: 850
+      }
     ]
   },
   {
@@ -159,9 +209,30 @@ const projects = [
     ],
     links: [[0, 2], [1, 2], [0, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
-      ["01 / Shared order", "Show participant assignments, item ownership, and a clear split-payment summary.", "Use fictional names and test-mode amounts"],
-      ["02 / Checkout state", "Capture the pre-payment summary and the Stripe handoff without exposing payment identifiers.", "Test mode only"],
-      ["03 / Operations timeline", "Show order, payment, webhook, fulfillment, and refund states in sequence.", "Avoid live merchant information"]
+      {
+        label: "Shared order",
+        image: "assets/screens/ordering-shared-cart.png",
+        alt: "Fictional shared restaurant order with participant-level payment state.",
+        caption: "A sanitized participant split shows item ownership and pending payments before checkout.",
+        width: 1400,
+        height: 850
+      },
+      {
+        label: "Payment reconciliation",
+        image: "assets/screens/ordering-payment-timeline.png",
+        alt: "Fictional payment event timeline with verified webhook and idempotent retry.",
+        caption: "Checkout, signed webhook, confirmation, and fulfillment are displayed as separate observable events.",
+        width: 1400,
+        height: 850
+      },
+      {
+        label: "Operations timeline",
+        image: "assets/screens/ordering-operations.png",
+        alt: "Fictional restaurant operations queue with payment and fulfillment states.",
+        caption: "A sanitized queue connects order state, payment state, delivery, and refund handling.",
+        width: 1400,
+        height: 850
+      }
     ]
   },
 ];
