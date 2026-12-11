@@ -64,9 +64,22 @@ const projects = [
       ]
     ],
     screenshots: [
-      ["01 / Request composer", "Show a realistic natural-language request and the extracted structured preview.", "Replace real prices, SKUs, and customer names"],
-      ["02 / Catalog match", "Capture matched items, quantity normalization, and any unmatched exception state.", "Demonstrate the non-AI validation layer"],
-      ["03 / Quote review", "Show subtotal, customer adjustments, and confirmation in a clean review state.", "Use fictional pricing"]
+      {
+        label: "n8n workflow canvas",
+        image: "assets/screens/cotizador-n8n-canvas.png",
+        alt: "n8n canvas showing Qwen, deterministic matching, the confirmation branch, and the Edge Function that creates the quote.",
+        caption: "Qwen extracts the request. Deterministic matching resolves the product, and the confirmation branch calls the Edge Function to create the quote.",
+        width: 1245,
+        height: 491
+      },
+      {
+        label: "Successful live execution",
+        image: "assets/screens/cotizador-n8n-ejecucion-exitosa.jpg",
+        alt: "Live n8n output for two demo LED lights at MXN 125 each, totaling MXN 290 with tax and pending approval.",
+        caption: "With fictional data, the live workflow matched two items at MXN 125 each and saved a quote for MXN 290 including tax, pending approval.",
+        width: 645,
+        height: 294
+      }
     ]
   },
   {
@@ -180,6 +193,19 @@ const template = document.querySelector("#project-template");
 const projectList = document.querySelector("#project-list");
 
 function createScreens(project) {
+  if (project.screenshots.every((screen) => screen.image)) {
+    return `<div class="evidence-gallery">${project.screenshots.map((screen) => `
+      <figure class="evidence-figure">
+        <a href="${screen.image}" aria-label="View full-size image: ${screen.label}">
+          <img src="${screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="screen-label">${screen.label}</span>
+          <p>${screen.caption}</p>
+        </figcaption>
+      </figure>`).join("")}</div>`;
+  }
+
   return `<div class="screens-grid">${project.screenshots.map(([label, text, note]) => `
     <div class="screen-shot">
       <div class="screen-placeholder">
