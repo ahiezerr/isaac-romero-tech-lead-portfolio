@@ -1,6 +1,7 @@
 const projects = [
   {
     title: "Document Management Platform",
+    panelImage: "assets/panels/document-management.png",
     description: "Organizes legal case files, generates documents from templates, and helps reviewers spot contract risks and query case records.",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
@@ -29,6 +30,7 @@ const projects = [
         ["AI Providers", "OpenAI · Claude · Gemini"]
       ]
     ],
+    links: [[0, 2], [1, 2], [2, 4], [3, 4], [3, 5]],
     screenshots: [
       ["01 / Main workspace", "Show a matter dashboard with all names, addresses, document numbers, and client data masked.", "Recommended: 1600 × 1000 · mask personal and client fields"],
       ["02 / Contract analysis", "Capture one clause, its risk classification, and the suggested revision with source text visible.", "Use a fictional contract"],
@@ -37,6 +39,7 @@ const projects = [
   },
   {
     title: "AI-Assisted Quoting Platform",
+    panelImage: "assets/screens/quoting-n8n-canvas.png",
     description: "Turns plain-language orders into quotes by matching products to a catalog and applying pricing rules before confirmation.",
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
@@ -65,6 +68,7 @@ const projects = [
         ["Edge Functions", "Controlled business operations"]
       ]
     ],
+    links: [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
       {
         label: "n8n workflow canvas",
@@ -86,6 +90,7 @@ const projects = [
   },
   {
     title: "Fiscal Document Automation",
+    panelImage: "assets/panels/fiscal-automation.png",
     description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
@@ -114,6 +119,7 @@ const projects = [
         ["Local Persistence", "Requests · package state · metadata"]
       ]
     ],
+    links: [[0, 3], [1, 3], [3, 2], [2, 4], [3, 5]],
     screenshots: [
       ["01 / Download request", "Show a fictional RFC, selected period, document type, and the submitted request state.", "Mask RFC and never show e.firma material"],
       ["02 / Status tracking", "Capture the request lifecycle: requested, processing, ready, and completed or failed.", "Use non-production request IDs"],
@@ -122,6 +128,7 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
+    panelImage: "assets/panels/ordering-payments.png",
     description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
@@ -150,6 +157,7 @@ const projects = [
         ["Stripe Webhooks", "Signed asynchronous events"]
       ]
     ],
+    links: [[0, 2], [1, 2], [0, 3], [2, 4], [3, 4], [3, 5]],
     screenshots: [
       ["01 / Shared order", "Show participant assignments, item ownership, and a clear split-payment summary.", "Use fictional names and test-mode amounts"],
       ["02 / Checkout state", "Capture the pre-payment summary and the Stripe handoff without exposing payment identifiers.", "Test mode only"],
@@ -210,12 +218,44 @@ function node([name, detail, emphasis]) {
 }
 
 function createArchitecture(project) {
+  const positions = [
+    [250, 76],
+    [750, 76],
+    [250, 204],
+    [750, 204],
+    [250, 332],
+    [750, 332]
+  ];
+  const paths = project.links.map(([from, to]) => {
+    const [fromX, fromY] = positions[from];
+    const [toX, toY] = positions[to];
+    const sameRow = Math.abs(toY - fromY) < 10;
+    if (sameRow) {
+      const leftToRight = toX > fromX;
+      const startX = fromX + (leftToRight ? 110 : -110);
+      const endX = toX + (leftToRight ? -110 : 110);
+      return `M ${startX} ${fromY} H ${endX}`;
+    }
+
+    const startY = fromY + 42;
+    const endY = toY - 42;
+    const middleY = Math.round((startY + endY) / 2);
+    return `M ${fromX} ${startY} V ${middleY} H ${toX} V ${endY}`;
+  });
+
   return `
     <div class="architecture-board" aria-label="${project.title} architecture diagram">
+      <svg class="architecture-connectors" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="arrow-${project.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+            <path d="M 0 0 L 8 4 L 0 8 z"></path>
+          </marker>
+        </defs>
+        ${paths.map((path) => `<path class="architecture-connector" d="${path}" marker-end="url(#arrow-${project.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()})"></path>`).join("")}
+      </svg>
       <div class="architecture-layer">${project.architecture[0].map(node).join("")}</div>
       <div class="architecture-layer">${project.architecture[1].map(node).join("")}</div>
       <div class="architecture-layer">${project.architecture[2].map(node).join("")}</div>
-      <div class="architecture-line" aria-hidden="true"></div>
       <span class="architecture-caption">Conceptual view · sanitized for publication</span>
     </div>`;
 }
@@ -228,6 +268,7 @@ projects.forEach((project, index) => {
   const viewContainer = fragment.querySelector(".view-container");
 
   card.style.setProperty("--project-color", project.color);
+  card.style.setProperty("--panel-image", `url("${project.panelImage}")`);
   card.id = `project-${index + 1}`;
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
