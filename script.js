@@ -47,14 +47,6 @@ const projects = [
         caption: "Provider selection, app-wide token limits, and connection actions with every API key displayed as REDACTED.",
         width: 1440,
         height: 1000
-      },
-      {
-        label: "Contract review demo",
-        image: "assets/screens/document-risk-review.png",
-        alt: "Fictional contract risk review with clauses, severity, source verification, and approval state.",
-        caption: "A sanitized demo showing risk classification and the human review step without client documents.",
-        width: 1400,
-        height: 850
       }
     ]
   },
@@ -106,14 +98,6 @@ const projects = [
         caption: "Qwen extracts the request. Deterministic matching resolves the product, and the confirmation branch calls the Edge Function to create the quote.",
         width: 1245,
         height: 491
-      },
-      {
-        label: "Successful live execution",
-        image: "assets/screens/quoting-n8n-success.jpg",
-        alt: "Live n8n output for two demo LED lights at MXN 125 each, totaling MXN 290 with tax and pending approval.",
-        caption: "With fictional data, the live workflow matched two items at MXN 125 each and saved a quote for MXN 290 including tax, pending approval.",
-        width: 645,
-        height: 294
       }
     ]
   },
@@ -151,28 +135,20 @@ const projects = [
     links: [[0, 3], [1, 3], [3, 2], [2, 4], [3, 5]],
     screenshots: [
       {
-        label: "Bulk download requests",
-        image: "assets/screens/fiscal-downloads.png",
-        alt: "Fictional fiscal bulk-download dashboard with recoverable request states.",
-        caption: "Sanitized demo of tracked provider requests, package state, and validated XML counts.",
-        width: 1400,
-        height: 850
+        label: "Monthly fiscal dashboard",
+        image: "assets/screens/fiscal-real-dashboard.png",
+        alt: "Real fiscal dashboard with monthly ISR, IVA, available funds, and follow-up items; internal branding removed.",
+        caption: "Primary operational view showing fiscal position, the ISR bracket, cash availability, and pending actions with demo data.",
+        width: 1515,
+        height: 768
       },
       {
-        label: "Recoverable request timeline",
-        image: "assets/screens/fiscal-status.png",
-        alt: "Fictional fiscal request timeline from authentication through import.",
-        caption: "Authentication, request, polling, validation, and import are shown as independent retryable stages.",
-        width: 1400,
-        height: 850
-      },
-      {
-        label: "XML metadata review",
-        image: "assets/screens/fiscal-xml-review.png",
-        alt: "Fictional XML records with amounts and identifiers marked as demo data.",
-        caption: "A sanitized review screen uses generated invoice metadata and explicitly fictional identifiers.",
-        width: 1400,
-        height: 850
+        label: "Fiscal simulator",
+        image: "assets/screens/fiscal-real-simulator.png",
+        alt: "Real fiscal simulator with invoice amount, tax rule, deductions, retained taxes, free cash, and comparisons; internal branding removed.",
+        caption: "Primary planning view connecting invoice amount, ISR/IVA rules, deductions, retention, and available cash.",
+        width: 1501,
+        height: 768
       }
     ]
   },
@@ -222,14 +198,6 @@ const projects = [
         image: "assets/screens/ordering-payment-timeline.png",
         alt: "Fictional payment event timeline with verified webhook and idempotent retry.",
         caption: "Checkout, signed webhook, confirmation, and fulfillment are displayed as separate observable events.",
-        width: 1400,
-        height: 850
-      },
-      {
-        label: "Operations timeline",
-        image: "assets/screens/ordering-operations.png",
-        alt: "Fictional restaurant operations queue with payment and fulfillment states.",
-        caption: "A sanitized queue connects order state, payment state, delivery, and refund handling.",
         width: 1400,
         height: 850
       }
