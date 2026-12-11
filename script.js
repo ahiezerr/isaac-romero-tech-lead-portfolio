@@ -224,6 +224,38 @@ const projects = [
         caption: "Stripe Checkout is opened in test mode before card entry; no live payment is created or completed.",
         width: 1440,
         height: 1000
+      },
+      {
+        label: "Restaurant orders board",
+        image: "assets/screens/ordering-admin-orders.png",
+        alt: "Sanitized restaurant operations board with new orders, kitchen, and delivery stages.",
+        caption: "The restaurant team accepts, prepares, and completes orders from a real-time kanban with time-based cancellation rules.",
+        width: 1140,
+        height: 790
+      },
+      {
+        label: "Restaurant profile and delivery",
+        image: "assets/screens/ordering-admin-business.png",
+        alt: "Sanitized business administration form for restaurant profile and delivery fee.",
+        caption: "Restaurant-facing administration controls public business data, opening state, photo, pickup address, and delivery pricing.",
+        width: 1140,
+        height: 790
+      },
+      {
+        label: "Menu management",
+        image: "assets/screens/ordering-admin-menu.png",
+        alt: "Sanitized menu management screen for creating products, categories, prices, descriptions, and availability.",
+        caption: "The restaurant maintains products, prices, categories, combos, sizes, photos, and availability from one screen.",
+        width: 1140,
+        height: 790
+      },
+      {
+        label: "Stripe Connect administration",
+        image: "assets/screens/ordering-admin-payments.png",
+        alt: "Sanitized Stripe Connect administration screen showing payout readiness and monthly platform fees.",
+        caption: "The restaurant can verify its Stripe payout connection and review platform commission billing without exposing account identifiers.",
+        width: 1140,
+        height: 790
       }
     ]
   },
