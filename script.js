@@ -117,14 +117,6 @@ const projects = [
         height: 790
       },
       {
-        label: "Versioned legal template editor",
-        image: "assets/screens/legal-template-editor.jpg",
-        alt: "Legal template editor showing version 1.0 of a fictional service agreement and controls for field detection and contract analysis.",
-        caption: "A local demonstration of the versioned editor using a fictional service agreement. The editor offers AI-assisted field detection and contract analysis.",
-        width: 1240,
-        height: 617
-      },
-      {
         label: "Live document workspace",
         image: "assets/screens/document-live-dashboard.png",
         alt: "Sanitized live document dashboard with document status and deadline tracking.",
