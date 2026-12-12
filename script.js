@@ -410,3 +410,21 @@ projects.forEach((project, index) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const portfolioMenu = document.querySelector("#portfolio-menu");
+const menuToggle = document.querySelector(".floating-menu-toggle");
+if (portfolioMenu && menuToggle && window.bootstrap?.Offcanvas) {
+  portfolioMenu.addEventListener("show.bs.offcanvas", () => {
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Hide portfolio menu");
+  });
+  portfolioMenu.addEventListener("hide.bs.offcanvas", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Show portfolio menu");
+  });
+  portfolioMenu.querySelectorAll("a[href^='#']").forEach((link) => {
+    link.addEventListener("click", () => {
+      window.bootstrap.Offcanvas.getOrCreateInstance(portfolioMenu).hide();
+    });
+  });
+}
