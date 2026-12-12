@@ -37,6 +37,86 @@ const projects = [
     ],
     screenshots: [
       {
+        label: "Template version history",
+        image: "assets/screens/document-template-versions.jpg",
+        alt: "Version history showing the active template and its Word import note.",
+        caption: "Version history showing the active template and its Word import note.",
+        width: 1880,
+        height: 340
+      },
+      {
+        label: "Document template preview",
+        image: "assets/screens/document-template-preview.jpg",
+        alt: "An imported deed template displays reusable fields for document generation.",
+        caption: "An imported deed template displays reusable fields for document generation.",
+        width: 1850,
+        height: 650
+      },
+      {
+        label: "AI review in progress",
+        image: "assets/screens/document-analysis-progress.jpg",
+        alt: "The editor shows the analysis running on the current draft.",
+        caption: "The editor shows the analysis running on the current draft.",
+        width: 1860,
+        height: 470
+      },
+      {
+        label: "Structured deed fields",
+        image: "assets/screens/document-deed-fields.jpg",
+        alt: "The deed template shows fields for the property record and payment terms.",
+        caption: "The deed template shows fields for the property record and payment terms.",
+        width: 1850,
+        height: 750
+      },
+      {
+        label: "AI risk findings",
+        image: "assets/screens/document-risk-findings.jpg",
+        alt: "The review groups findings by severity and offers changes for human review.",
+        caption: "The review groups findings by severity and offers changes for human review.",
+        width: 1810,
+        height: 818
+      },
+      {
+        label: "Additional risk findings",
+        image: "assets/screens/document-risk-details.jpg",
+        alt: "The review surfaces further issues with the deed and its supporting information.",
+        caption: "The review surfaces further issues with the deed and its supporting information.",
+        width: 1780,
+        height: 814
+      },
+      {
+        label: "Legal checklist",
+        image: "assets/screens/document-legal-checklist.jpg",
+        alt: "The checklist shows which items the analysis marked present or missing.",
+        caption: "The checklist shows which items the analysis marked present or missing.",
+        width: 1780,
+        height: 780
+      },
+      {
+        label: "Checklist and drafting suggestions",
+        image: "assets/screens/document-review-suggestions.jpg",
+        alt: "The reviewer can move from checklist results to proposed wording.",
+        caption: "The reviewer can move from checklist results to proposed wording.",
+        width: 1780,
+        height: 820
+      },
+      {
+        label: "Suggested redlines",
+        image: "assets/screens/document-suggested-redlines.jpg",
+        alt: "The editor compares original and suggested wording before the reviewer applies changes.",
+        caption: "The editor compares original and suggested wording before the reviewer applies changes.",
+        width: 1780,
+        height: 710
+      },
+      {
+        label: "Editing a template with reusable fields",
+        image: "assets/screens/document-template-editing.jpg",
+        alt: "The editor combines version controls, template text and reusable document fields.",
+        caption: "The editor combines version controls, template text and reusable document fields.",
+        width: 1850,
+        height: 790
+      },
+      {
         label: "Versioned legal template editor",
         image: "assets/screens/legal-template-editor.jpg",
         alt: "Legal template editor showing version 1.0 of a fictional service agreement and controls for field detection and contract analysis.",
