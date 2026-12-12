@@ -37,6 +37,14 @@ const projects = [
     ],
     screenshots: [
       {
+        label: "Versioned legal template editor",
+        image: "assets/screens/legal-template-editor.jpg",
+        alt: "Legal template editor showing version 1.0 of a fictional service agreement and controls for field detection and contract analysis.",
+        caption: "A local demonstration of the versioned editor using a fictional service agreement. The editor offers AI-assisted field detection and contract analysis.",
+        width: 1240,
+        height: 617
+      },
+      {
         label: "Live document workspace",
         image: "assets/screens/document-live-dashboard.png",
         alt: "Sanitized live document dashboard with document status and deadline tracking.",
@@ -171,6 +179,22 @@ const projects = [
     ],
     screenshots: [
       {
+        label: "CFDI download filters",
+        image: "assets/screens/tax-download-form.jpg",
+        alt: "CFDI download form with start and end dates, a document type selector, and a notice that no signing credentials are configured.",
+        caption: "The download form lets users specify a date range and document type before requesting electronic invoices from Mexico’s tax authority.",
+        width: 976,
+        height: 423
+      },
+      {
+        label: "Local XML import",
+        image: "assets/screens/tax-xml-import.jpg",
+        alt: "CFDI XML import form with a folder picker and no files selected.",
+        caption: "The import screen accepts electronic invoices already available as XML files.",
+        width: 752,
+        height: 402
+      },
+      {
         label: "Monthly fiscal dashboard",
         image: "assets/screens/fiscal-real-dashboard.png",
         alt: "Real fiscal dashboard with monthly ISR, IVA, available funds, and follow-up items; internal branding removed.",
@@ -226,6 +250,14 @@ const projects = [
     ],
     screenshots: [
       {
+        label: "Group order confirmation",
+        image: "assets/screens/restaurant-group-order.jpg",
+        alt: "A test order shows two fictional participants, the organizer’s share, and the option to track the order.",
+        caption: "An end-to-end test shows a group order accepted for preparation, with two fictional participants and an individual share due on delivery.",
+        width: 423,
+        height: 437
+      },
+      {
         label: "Live cart and delivery choice",
         image: "assets/screens/ordering-live-cart.png",
         alt: "Sanitized live order cart with a demo product, subtotal, pickup or delivery selection, and payment continuation.",
@@ -275,6 +307,53 @@ const projects = [
       }
     ]
   },
+  {
+    title: "Offline Lyrics & Playback Sync",
+    panelImage: "assets/screens/lyrics-local-library.jpg",
+    description: "Finds time-coded lyrics, synchronizes them with playback, and saves lyrics and timing adjustments for offline use.",
+    category: "Multiplatform product / offline UX",
+    color: "#74cdb8",
+    stack: ".NET MAUI · LRCLIB · Local storage",
+    decision: "The experience degrades gracefully: online search improves discovery, while downloaded lyric files, timestamps, manual offsets, and playback synchronization remain available offline.",
+    flowTitle: "Search, sync, adjust, and retain offline",
+    flowDescription: "A local-first mobile experience centered on time-aligned lyrics and user correction.",
+    steps: [
+      ["Search for lyrics", "Track metadata is used to discover synchronized content from LRCLIB."],
+      ["Read time-coded lyrics", "LRC content is parsed into timestamped lines for synchronized display."],
+      ["Adjust the offset", "The user corrects any global drift while the UI preserves a responsive playback experience."],
+      ["Persist locally", "Validated lyrics and synchronization settings are stored for offline use."],
+      ["Resume without a network", "A later session can load cached content and continue with the saved offset."]
+    ],
+    architecture: [
+      [
+        [".NET MAUI UI", "Search · playback · offset controls"],
+        ["Platform Services", "Files · lifecycle · storage"]
+      ],
+      [
+        ["Lyrics Domain", "LRC parsing · timing · sync", "emphasis"],
+        ["Local Repository", "Cache · preferences"]
+      ],
+      [
+        ["LRCLIB", "Online lyric discovery"],
+        ["Local LRC Files", "Offline content"]
+      ]
+    ],
+    architectureGroups: [
+      ["Player surfaces", "Search, playback, and timing controls are available in the desktop and mobile app"],
+      ["Lyrics and timing logic", "LRC parsing and user timing adjustments drive the synchronized view"],
+      ["Discovery and offline storage", "Online results can be retained locally for later playback"]
+    ],
+    screenshots: [
+      {
+        label: "Local audio library",
+        image: "assets/screens/lyrics-local-library.jpg",
+        alt: "The Windows karaoke app’s local library displays a single synthetic track named Portfolio Demo.",
+        caption: "The Windows app’s library shows a locally imported synthetic audio track ready to open in the karaoke player.",
+        width: 1139,
+        height: 586
+      }
+    ]
+  }
 ];
 
 const template = document.querySelector("#project-template");
