@@ -262,12 +262,52 @@ h1 {
 .view-tabs .view-tab.active { border-color: var(--line-strong); background: var(--raised); color: var(--text); }
 .graphify-case { padding: clamp(16px, 4vw, 32px); border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }
 .graphify-case > p { max-width: 72ch; color: var(--secondary); }
-.graphify-figure { margin: 24px 0 12px; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; text-align: center; }
-.graphify-figure figcaption { margin-bottom: 12px; font-weight: 600; }
-.graphify-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
-.graphify-nodes li, .graphify-hub { display: grid; place-items: center; padding: 10px 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--raised); font-size: 13px; }
-.graphify-edges { margin: 8px 0; color: var(--accent); font-size: 12px; }
-.graphify-hub { max-width: 260px; margin-inline: auto; border-color: var(--accent); }
+.graphify-figure { margin: 24px 0 12px; padding: 12px; overflow: hidden; background: #080b10; border: 1px solid var(--line); border-radius: 8px; }
+.graphify-toolbar { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 16px; padding: 4px 4px 14px; color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .01em; text-transform: uppercase; }
+.graphify-toolbar > span:first-child { color: var(--accent); }
+.graphify-reset { padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--secondary); font: inherit; text-transform: none; cursor: pointer; }
+.graphify-reset:hover, .graphify-reset:focus-visible { border-color: var(--accent); color: var(--text); }
+.graphify-interactive { min-height: 340px; overflow-x: auto; scrollbar-color: var(--line-strong) #080b10; }
+.graphify-interactive svg { display: block; width: 100%; height: auto; min-height: 340px; }
+.graphify-link { stroke: #586574; stroke-width: var(--link-width); stroke-linecap: round; opacity: .38; transition: opacity 160ms ease, stroke 160ms ease, stroke-width 160ms ease; }
+.graphify-node { outline: none; cursor: pointer; transition: opacity 160ms ease, transform 160ms ease; }
+.graphify-node circle { fill: var(--node-color); stroke: #e8fff9; stroke-width: 1.5; filter: drop-shadow(0 7px 10px rgba(0, 0, 0, .45)); transform-box: fill-box; transform-origin: center; transition: stroke-width 160ms ease, transform 160ms ease; }
+.graphify-node[data-node="0"] { --node-color: #74cdb8; }
+.graphify-node[data-node="1"] { --node-color: #8da9ff; }
+.graphify-node[data-node="2"] { --node-color: #f3bd70; }
+.graphify-node[data-node="3"] { --node-color: #ef889d; }
+.graphify-node[data-node="4"] { --node-color: #b49be8; }
+.graphify-node[data-node="5"] { --node-color: #74b9dc; }
+.graphify-node[data-node="6"] { --node-color: #d9d27a; }
+.graphify-node[data-node="7"] { --node-color: #c98776; }
+.graphify-node-caption rect { fill: #101720; stroke: var(--line-strong); stroke-width: 1; }
+.graphify-node-label { fill: var(--text); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500; pointer-events: none; }
+.graphify-node-count { fill: #080b10; font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 600; pointer-events: none; }
+.graphify-node.is-muted { opacity: .14; }
+.graphify-node.is-related { opacity: .78; }
+.graphify-node.is-active circle, .graphify-node:focus-visible circle { stroke-width: 4; transform: scale(1.08); }
+.graphify-link.is-muted { opacity: .04; }
+.graphify-link.is-active { stroke: var(--accent); stroke-width: calc(var(--link-width) + 1.5); opacity: .9; }
+.graphify-children { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.graphify-children.is-expanded { visibility: visible; opacity: 1; }
+.graphify-child-link { stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 3 4; opacity: .62; }
+.graphify-child-node circle { fill: #151f29; stroke: var(--accent); stroke-width: 1.5; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .45)); }
+.graphify-child-index { fill: var(--accent); font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 500; }
+.graphify-child-label { fill: var(--text); font-family: "IBM Plex Sans", sans-serif; font-size: 10px; font-weight: 500; }
+.graphify-detail { display: grid; grid-template-columns: auto minmax(140px, auto) 1fr; align-items: center; gap: 16px; min-height: 68px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); }
+.graphify-detail > span { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; }
+.graphify-detail > strong { color: var(--text); font-size: 16px; font-weight: 500; }
+.graphify-detail > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.graphify-detail i { padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--secondary); font-size: 11px; font-style: normal; }
+.graphify-figure a { display: block; }
+.graphify-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.graphify-figure figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px 2px; color: var(--secondary); font-size: 12px; }
+.graphify-figure figcaption strong { color: var(--text); font-weight: 500; }
+.graphify-figure figcaption span { font-family: "IBM Plex Mono", monospace; color: var(--accent); text-align: right; }
+.graphify-static-export { margin: 0 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.graphify-static-export summary { padding: 12px 0; color: var(--muted); font-size: 12px; cursor: pointer; }
+.graphify-static-export a { display: block; padding-bottom: 12px; }
+.graphify-static-export img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .graphify-note { margin-bottom: 8px; font-size: 13px; }
 .graphify-note a { color: var(--accent); text-decoration: underline; }
 .screens-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; }
@@ -285,6 +325,9 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 12px;
 }
+.evidence-gallery--restaurant { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.evidence-gallery--restaurant .evidence-figure a { min-height: 246px; display: grid; place-items: center; }
+.evidence-gallery--restaurant .evidence-figure img { height: 230px; object-fit: contain; }
 .evidence-figure {
   margin: 0;
   overflow: hidden;
@@ -412,7 +455,18 @@ footer { height: 80px; display: flex; align-items: center; justify-content: spac
     margin-bottom: 16px;
   }
   .view-tabs .view-tab { min-height: 44px; padding: 4px; overflow-wrap: anywhere; }
-  .view-tabs-with-graph, .graphify-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .view-tabs-with-graph { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .graphify-toolbar { grid-template-columns: 1fr auto; gap: 8px; }
+  .graphify-toolbar > span:nth-child(2) { display: none; }
+  .graphify-interactive, .graphify-interactive svg { min-height: 300px; }
+  .graphify-interactive svg { width: 760px; min-width: 760px; }
+  .graphify-detail { grid-template-columns: 1fr; gap: 8px; }
+  .graphify-detail > div { justify-content: flex-start; }
+  .graphify-figure figcaption { flex-direction: column; }
+  .graphify-figure figcaption span { text-align: left; }
+  .evidence-gallery--restaurant { grid-template-columns: 1fr; }
+  .evidence-gallery--restaurant .evidence-figure a { min-height: 220px; }
+  .evidence-gallery--restaurant .evidence-figure img { height: 204px; }
   h1 { font-size: 48px; }
   .hero-description { font-size: 16px; line-height: 24px; }
   .button { width: 100%; justify-content: space-between; }

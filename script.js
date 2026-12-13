@@ -5,6 +5,25 @@ const projects = [
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
     stack: ".NET 10 · Blazor · MAUI · EF Core",
+    graphify: {
+      image: "assets/graphify/document-management.png",
+      alt: "Sanitized Graphify community projection for the document management platform.",
+      nodes: "6,344 nodes",
+      edges: "13,398 edges",
+      communities: "586 communities",
+      sizes: [167, 156, 151, 139, 138, 115, 113, 107],
+      layers: [
+        ["Review", "Checklists · participants · comments"],
+        ["Catalog", "Taxonomy · templates · versions"],
+        ["Identity & access", "Users · roles · permissions"],
+        ["API boundary", "Endpoints · authorization · result handling"],
+        ["Document domain", "Documents · services · repositories"],
+        ["Editing UI", "Rich editor · dynamic forms · client actions"],
+        ["Case workspace", "Document detail · updates · polling"],
+        ["Files & audit", "Binary storage · audit trail · paging"]
+      ],
+      links: [[0, 1, 118], [0, 2, 110], [0, 3, 22], [0, 4, 8], [0, 6, 2], [0, 7, 43], [1, 2, 243], [1, 3, 76], [1, 4, 104], [1, 7, 84], [2, 3, 79], [2, 4, 101], [2, 7, 87], [3, 4, 10], [3, 6, 1], [3, 7, 6], [4, 6, 1], [4, 7, 29], [6, 7, 1]]
+    },
     decision: "The AI layer proposes analysis and fields, but the application validates citations, limits data access, records activity, and keeps a human approval step before any consequential change.",
     flowTitle: "From document intake to reviewable output",
     flowDescription: "A traceable document workflow that combines structured business data with assisted analysis.",
@@ -139,6 +158,25 @@ const projects = [
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
     stack: "Next.js · TypeScript · n8n · Qwen",
+    graphify: {
+      image: "assets/graphify/ai-assisted-quoting.png",
+      alt: "Sanitized Graphify community projection for the AI-assisted quoting platform.",
+      nodes: "523 nodes",
+      edges: "743 edges",
+      communities: "60 communities",
+      sizes: [48, 46, 36, 35, 26, 20, 20, 19],
+      layers: [
+        ["Admin catalog", "Product editor · stock · navigation"],
+        ["Admin services", "Routes · Supabase · notification providers"],
+        ["Agent workflows", "Builder profiles · read/write rules"],
+        ["AI boundary", "Protected webhook · Ollama · catalog truth"],
+        ["Runtime platform", "Packages · scripts · environment"],
+        ["Quote orchestration", "n8n · secure chat · idempotency"],
+        ["Build contracts", "TypeScript · aliases · module rules"],
+        ["Customer chat", "Chat form · actions · phase validation"]
+      ],
+      links: [[0, 1, 2], [0, 7, 3]]
+    },
     decision: "The model interprets a request and returns structured intent. Catalog matching, pricing rules, customer conditions, and quote creation stay deterministic inside the application and Supabase.",
     flowTitle: "Intent in, governed quote out",
     flowDescription: "A workflow that separates probabilistic request interpretation from business-critical pricing.",
@@ -212,8 +250,26 @@ const projects = [
     ]
   },
   {
-    title: "Fiscal Document Automation",
-    graphify: true,
+    title: "Fiscal Document Assistant",
+    graphify: {
+      image: "assets/graphify/fiscal-automation.png",
+      alt: "Sanitized Graphify community projection for fiscal document assistant.",
+      nodes: "784 nodes",
+      edges: "1,014 edges",
+      communities: "77 communities",
+      sizes: [50, 45, 37, 37, 25, 24, 24, 22],
+      layers: [
+        ["XML domain", "CFDI parser · payroll · payments"],
+        ["Client runtime", "Blazor · MAUI · app lifecycle"],
+        ["Persistence", "EF model · factories · migrations"],
+        ["Solution composition", "Web · SAT services · data projects"],
+        ["SAT verification", "SOAP transport · request state · verification"],
+        ["Auth transport", "Access tokens · credentials · retries"],
+        ["Fiscal dashboard", "Tax metrics · grids · search"],
+        ["Invoice viewer", "XML export · credentials · downloads"]
+      ],
+      links: [[0, 3, 1], [3, 6, 1], [4, 6, 9]]
+    },
     description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
@@ -253,8 +309,8 @@ const projects = [
         image: "assets/screens/tax-download-form.jpg",
         alt: "CFDI download form with start and end dates, a document type selector, and a notice that no signing credentials are configured.",
         caption: "The download form lets users specify a date range and document type before requesting electronic invoices from Mexico’s tax authority.",
-        width: 976,
-        height: 423
+        width: 1907,
+        height: 825
       },
       {
         label: "Local XML import",
@@ -300,10 +356,30 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
+    galleryClass: "evidence-gallery--restaurant",
     description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
     stack: "Web app · Stripe Connect · Webhooks",
+    graphify: {
+      image: "assets/graphify/restaurant-ordering.png",
+      alt: "Sanitized Graphify community projection for the restaurant ordering and payments platform.",
+      nodes: "2,566 nodes",
+      edges: "4,692 edges",
+      communities: "219 communities",
+      sizes: [103, 79, 69, 68, 59, 56, 52, 49],
+      layers: [
+        ["Order persistence", "Orders · repositories · offers"],
+        ["Delivery state", "Delivery tokens · participants · recovery"],
+        ["Order operations", "Collective orders · authorization · closeout"],
+        ["Combo catalog", "Combo items · components · offers"],
+        ["Restaurant operations", "Order board · realtime · notices"],
+        ["Billing & Connect", "Monthly billing · Stripe · restaurants"],
+        ["Menu & order domain", "Menu items · order lines · rules"],
+        ["Menu administration", "Products · combos · components"]
+      ],
+      links: [[0, 1, 153], [0, 2, 42], [0, 3, 65], [0, 5, 20], [0, 6, 18], [1, 2, 38], [1, 3, 46], [1, 5, 27], [1, 6, 18], [2, 3, 7], [2, 5, 4], [2, 6, 2], [3, 4, 1], [3, 5, 6], [3, 6, 16]]
+    },
     decision: "The UI never declares a payment successful. Stripe-signed webhooks reconcile the payment state, while order, participant, refund, and payout concerns remain explicit domain operations.",
     flowTitle: "Shared cart to reconciled payment",
     flowDescription: "An event-aware ordering flow that supports individual and grouped participation.",
@@ -347,15 +423,15 @@ const projects = [
         image: "assets/screens/ordering-live-cart.png",
         alt: "Sanitized live order cart with a demo product, subtotal, pickup or delivery selection, and payment continuation.",
         caption: "The customer reviews the order, chooses pickup or delivery, and reaches the payment boundary with sanitized product and price data.",
-        width: 1440,
-        height: 1000
+        width: 1180,
+        height: 820
       },
       {
         label: "Stripe checkout sandbox",
         image: "assets/screens/ordering-live-stripe.png",
         alt: "Sanitized Stripe Checkout sandbox with demo email, restaurant, amount, and empty card fields.",
         caption: "Stripe Checkout is opened in test mode before card entry; no live payment is created or completed.",
-        width: 1440,
+        width: 850,
         height: 1000
       },
       {
@@ -399,7 +475,7 @@ const projectList = document.querySelector("#project-list");
 
 function createScreens(project) {
   if (project.screenshots.every((screen) => screen.image)) {
-    return `<div class="evidence-gallery">${project.screenshots.map((screen) => `
+    return `<div class="evidence-gallery ${project.galleryClass || ""}">${project.screenshots.map((screen) => `
       <figure class="evidence-figure">
         <a href="${screen.image}" data-evidence-image aria-label="View full-size image: ${screen.label}">
           <img src="${screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
@@ -480,25 +556,185 @@ function createArchitecture(project) {
     </div>`;
 }
 
-function createGraphify() {
+function createGraphify(project) {
+  const positions = [
+    [130, 155], [375, 155], [625, 155], [870, 155],
+    [130, 410], [375, 410], [625, 410], [870, 410]
+  ];
+  const maxSize = Math.max(...project.graphify.sizes);
+  const maxLinks = Math.max(...project.graphify.links.map(([, , weight]) => weight));
+  const wrapLabel = (label, length = 16) => label.split(" ").reduce((lines, word) => {
+    const current = lines.at(-1);
+    if (!current || `${current} ${word}`.length > length) {
+      lines.push(word);
+    } else {
+      lines[lines.length - 1] = `${current} ${word}`;
+    }
+    return lines;
+  }, []);
+
   return `
     <section class="graphify-case">
       <h4>Repository navigation with Graphify</h4>
-      <p>I use Graphify with GitHub Copilot to trace dependencies and locate the relevant files before asking for a change. Passing that smaller set of files to Copilot can reduce input-token use. I have not benchmarked the savings for this project.</p>
-      <figure class="graphify-figure" aria-label="Four fiscal services reference a shared SOAP transport">
-        <figcaption>Fiscal integration dependency graph</figcaption>
-        <ul class="graphify-nodes">
-          <li>Authentication</li>
-          <li>Download request</li>
-          <li>Status verification</li>
-          <li>Package download</li>
-        </ul>
-        <p class="graphify-edges">↓ All four reference ↓</p>
-        <div class="graphify-hub">Shared SOAP client</div>
+      <p>Graphify maps the current source tree into dependency communities so the relevant boundary can be located before a change is made. This public projection keeps the real density and cross-community relationships while omitting internal symbol and file names.</p>
+      <figure class="graphify-figure">
+        <div class="graphify-toolbar">
+          <span>Interactive community view</span>
+          <span>Select a layer to expand components</span>
+          <button class="graphify-reset" type="button">Reset focus</button>
+        </div>
+        <div class="graphify-interactive">
+          <svg viewBox="0 0 1000 565" role="img" aria-label="Interactive sanitized Graphify projection for ${project.title}">
+            <g class="graphify-links">
+              ${project.graphify.links.map(([source, target, weight]) => `
+                <line class="graphify-link" data-source="${source}" data-target="${target}" x1="${positions[source][0]}" y1="${positions[source][1]}" x2="${positions[target][0]}" y2="${positions[target][1]}" style="--link-width: ${1 + (weight / maxLinks) * 3}"></line>
+              `).join("")}
+            </g>
+            ${project.graphify.sizes.map((size, index) => {
+              const [x, y] = positions[index];
+              const radius = 34 + (size / maxSize) * 12;
+              const layerLines = wrapLabel(project.graphify.layers[index][0], 18);
+              return `
+                <g class="graphify-node" data-node="${index}" tabindex="0" role="button" aria-label="${project.graphify.layers[index][0]}, ${size} nodes. Components: ${project.graphify.layers[index][1]}" transform="translate(${x} ${y})">
+                  <circle r="${radius}"></circle>
+                  <text class="graphify-node-count" text-anchor="middle" y="4">${size}</text>
+                  <g class="graphify-node-caption" transform="translate(0 ${radius + 12})">
+                    <rect x="-92" y="0" width="184" height="${layerLines.length > 1 ? 46 : 32}" rx="4"></rect>
+                    <text class="graphify-node-label" text-anchor="middle">
+                      ${layerLines.map((line, lineIndex) => `<tspan x="0" y="${lineIndex === 0 ? 18 : 34}">${line}</tspan>`).join("")}
+                    </text>
+                  </g>
+                </g>`;
+            }).join("")}
+            ${project.graphify.layers.map(([, componentList], index) => {
+              const [x, y] = positions[index];
+              const direction = index < 4 ? 1 : -1;
+              const components = componentList.split(" · ");
+              const offsets = [[-92, 0], [0, direction * 24], [92, 0]];
+              return `
+                <g class="graphify-children" data-parent="${index}" aria-hidden="true">
+                  ${components.map((component, childIndex) => {
+                    const [dx, extraY] = offsets[childIndex];
+                    const childY = y + direction * 130 + extraY;
+                    const label = wrapLabel(component, 13);
+                    return `
+                      <line class="graphify-child-link" x1="${x}" y1="${y}" x2="${x + dx}" y2="${childY}"></line>
+                      <g class="graphify-child-node" transform="translate(${x + dx} ${childY})">
+                        <circle r="17"></circle>
+                        <text class="graphify-child-index" text-anchor="middle" y="4">${childIndex + 1}</text>
+                        <text class="graphify-child-label" text-anchor="middle">
+                          ${label.map((line, lineIndex) => `<tspan x="0" y="${27 + lineIndex * 13}">${line}</tspan>`).join("")}
+                        </text>
+                      </g>`;
+                  }).join("")}
+                </g>`;
+            }).join("")}
+          </svg>
+        </div>
+        <div class="graphify-detail" aria-live="polite">
+          <span>Selected layer</span>
+          <strong>${project.graphify.layers[0][0]}</strong>
+          <div>${project.graphify.layers[0][1].split(" · ").map((component) => `<i>${component}</i>`).join("")}</div>
+        </div>
+        <figcaption>
+          <strong>Top 8 of ${project.graphify.communities}</strong>
+          <span>${project.graphify.nodes} · ${project.graphify.edges}</span>
+        </figcaption>
       </figure>
-      <p class="graphify-note">Public excerpt of four relationships extracted by Graphify. Component names are generalized.</p>
+      <details class="graphify-static-export">
+        <summary>Open the static sanitized image</summary>
+        <a href="${project.graphify.image}" target="_blank" rel="noreferrer">
+          <img src="${project.graphify.image}" width="1684" height="1046" alt="${project.graphify.alt}">
+        </a>
+      </details>
+      <p class="graphify-note">Generated from the project graph and reduced to a public, architecture-level view.</p>
       <p class="graphify-note"><a href="https://github.com/Graphify-Labs/graphify">Graphify on GitHub</a></p>
     </section>`;
+}
+
+function wireGraphifyInteractions(card) {
+  card.querySelectorAll(".graphify-interactive").forEach((visualizer) => {
+    const figure = visualizer.closest(".graphify-figure");
+    const nodes = [...visualizer.querySelectorAll(".graphify-node")];
+    const links = [...visualizer.querySelectorAll(".graphify-link")];
+    let pinned = null;
+
+    function focusNode(index) {
+      const related = new Set([index]);
+      links.forEach((link) => {
+        const source = Number(link.dataset.source);
+        const target = Number(link.dataset.target);
+        const connected = source === index || target === index;
+        link.classList.toggle("is-active", connected);
+        link.classList.toggle("is-muted", !connected);
+        if (connected) {
+          related.add(source);
+          related.add(target);
+        }
+      });
+      nodes.forEach((node) => {
+        const nodeIndex = Number(node.dataset.node);
+        node.classList.toggle("is-active", nodeIndex === index);
+        node.classList.toggle("is-related", nodeIndex !== index && related.has(nodeIndex));
+        node.classList.toggle("is-muted", !related.has(nodeIndex));
+      });
+      updateDetail(index);
+    }
+
+    function updateDetail(index) {
+      const detail = figure.querySelector(".graphify-detail");
+      const [name, components] = JSON.parse(figure.dataset.layers)[index];
+      detail.querySelector("strong").textContent = name;
+      detail.querySelector("div").replaceChildren(...components.split(" · ").map((component) => {
+        const tag = document.createElement("i");
+        tag.textContent = component;
+        return tag;
+      }));
+    }
+
+    function resetFocus() {
+      nodes.forEach((node) => node.classList.remove("is-active", "is-related", "is-muted"));
+      links.forEach((link) => link.classList.remove("is-active", "is-muted"));
+      visualizer.querySelectorAll(".graphify-children").forEach((children) => {
+        children.classList.remove("is-expanded");
+        children.setAttribute("aria-hidden", "true");
+      });
+    }
+
+    function expandNode(index) {
+      visualizer.querySelectorAll(".graphify-children").forEach((children) => {
+        const expanded = Number(children.dataset.parent) === index;
+        children.classList.toggle("is-expanded", expanded);
+        children.setAttribute("aria-hidden", String(!expanded));
+      });
+    }
+
+    nodes.forEach((node) => {
+      const index = Number(node.dataset.node);
+      function togglePin() {
+        pinned = pinned === index ? null : index;
+        if (pinned === null) {
+          resetFocus();
+        } else {
+          focusNode(pinned);
+          expandNode(pinned);
+        }
+      }
+      node.addEventListener("pointerenter", () => focusNode(index));
+      node.addEventListener("focus", () => focusNode(index));
+      node.addEventListener("click", togglePin);
+      node.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        togglePin();
+      });
+    });
+    visualizer.addEventListener("pointerleave", () => pinned === null ? resetFocus() : focusNode(pinned));
+    figure.querySelector(".graphify-reset").addEventListener("click", () => {
+      pinned = null;
+      resetFocus();
+    });
+  });
 }
 
 projects.forEach((project, index) => {
@@ -527,7 +763,7 @@ projects.forEach((project, index) => {
   };
   if (project.graphify) {
     card.querySelector(".view-tabs").classList.add("view-tabs-with-graph");
-    views.graphify = createGraphify();
+    views.graphify = createGraphify(project);
   } else {
     card.querySelector('[data-view="graphify"]').remove();
   }
@@ -547,6 +783,12 @@ projects.forEach((project, index) => {
     viewContainer.appendChild(pane);
   });
 
+  card.querySelectorAll(".graphify-figure").forEach((figure) => {
+    const pane = figure.closest(".tab-pane");
+    const projectIndex = Number(pane.id.match(/project-(\d+)-/)[1]) - 1;
+    figure.dataset.layers = JSON.stringify(projects[projectIndex].graphify.layers);
+  });
+  wireGraphifyInteractions(card);
   projectList.appendChild(fragment);
 });
 
