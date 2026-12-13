@@ -541,6 +541,30 @@ const projects = [
         height: 897
       },
       {
+        label: "Copilot pull request review",
+        image: "assets/screens/ado-mcp-merge-plan.png",
+        alt: "Illustrative Copilot conversation reviewing a fictional pull request and presenting a blocked merge plan.",
+        caption: "A natural-language request reviews a linked work item, pull request, checks and reviewers; the merge remains blocked in this illustrative dry run.",
+        width: 1722,
+        height: 913
+      },
+      {
+        label: "Azure DevOps pull request",
+        image: "assets/screens/ado-mcp-pull-request.png",
+        alt: "Illustrative Azure DevOps pull request showing fictional changes, linked work item, reviewers and policy checks.",
+        caption: "The fictional pull request shows its linked work item and outstanding review and policy checks.",
+        width: 1754,
+        height: 896
+      },
+      {
+        label: "UAT migration planning",
+        image: "assets/screens/ado-mcp-uat-plan.png",
+        alt: "Illustrative Copilot conversation drafting a UAT migration request with release review and rollback details.",
+        caption: "A draft UAT plan summarizes the candidate release, verification and rollback; no deployment is performed.",
+        width: 1723,
+        height: 913
+      },
+      {
         label: "VS Code MCP workspace",
         image: "assets/screens/ado-mcp-vscode.png",
         alt: "ADO MCP Orchestrator running beside GitHub Copilot in a VS Code workspace.",
