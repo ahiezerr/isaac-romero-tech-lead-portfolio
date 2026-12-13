@@ -1,7 +1,6 @@
 const projects = [
   {
     title: "Document Management Platform",
-    panelImage: "assets/screens/document-live-dashboard.png",
     description: "Organizes legal case files, generates documents from templates, and helps reviewers spot contract risks and query case records.",
     category: "Document intelligence / regulated workflow",
     color: "#74cdb8",
@@ -136,7 +135,6 @@ const projects = [
   },
   {
     title: "AI-Assisted Quoting Platform",
-    panelImage: "assets/screens/quoting-live-client.png",
     description: "Turns plain-language orders into quotes by matching products to a catalog and applying pricing rules before confirmation.",
     category: "AI orchestration / commercial workflow",
     color: "#74cdb8",
@@ -215,7 +213,6 @@ const projects = [
   },
   {
     title: "Fiscal Document Automation",
-    panelImage: "assets/panels/fiscal-automation.png",
     description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
@@ -286,7 +283,6 @@ const projects = [
   },
   {
     title: "Restaurant Ordering & Payments",
-    panelImage: "assets/screens/ordering-live-menu.png",
     description: "Supports individual and group orders, split payments for diners, and payment and fulfillment tracking for restaurants.",
     category: "Transactional platform / payments",
     color: "#74cdb8",
@@ -381,7 +377,6 @@ const projects = [
   },
   {
     title: "Offline Lyrics & Playback Sync",
-    panelImage: "assets/screens/lyrics-local-library.jpg",
     description: "Finds time-coded lyrics, synchronizes them with playback, and saves lyrics and timing adjustments for offline use.",
     category: "Multiplatform product / offline UX",
     color: "#74cdb8",
@@ -517,13 +512,15 @@ function createArchitecture(project) {
 projects.forEach((project, index) => {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector(".project-card");
-  const summary = fragment.querySelector(".project-summary");
-  const panel = fragment.querySelector(".project-panel");
   const viewContainer = fragment.querySelector(".view-container");
 
   card.style.setProperty("--project-color", project.color);
-  card.style.setProperty("--panel-image", `url("${project.panelImage}")`);
   card.id = `project-${index + 1}`;
+  const menuLink = document.createElement("a");
+  menuLink.className = "list-group-item list-group-item-action";
+  menuLink.href = `#${card.id}`;
+  menuLink.textContent = project.title;
+  document.querySelector("#portfolio-project-links").appendChild(menuLink);
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
   fragment.querySelector(".project-title").textContent = project.title;
@@ -536,25 +533,19 @@ projects.forEach((project, index) => {
     flow: createFlow(project),
     architecture: createArchitecture(project)
   };
-  viewContainer.innerHTML = views.screens;
-
-  summary.addEventListener("click", () => {
-    const shouldOpen = !card.classList.contains("is-open");
-    card.classList.toggle("is-open", shouldOpen);
-    summary.setAttribute("aria-expanded", String(shouldOpen));
-    panel.hidden = !shouldOpen;
-  });
-
   card.querySelectorAll(".view-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      card.querySelectorAll(".view-tab").forEach((candidate) => {
-        candidate.classList.remove("is-active");
-        candidate.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("is-active");
-      tab.setAttribute("aria-selected", "true");
-      viewContainer.innerHTML = views[tab.dataset.view];
-    });
+    const view = tab.dataset.view;
+    const pane = document.createElement("div");
+    pane.id = `${card.id}-${view}`;
+    pane.className = view === "screens" ? "tab-pane active show" : "tab-pane";
+    pane.setAttribute("role", "tabpanel");
+    pane.tabIndex = 0;
+    tab.id = `${pane.id}-tab`;
+    tab.setAttribute("data-bs-target", `#${pane.id}`);
+    tab.setAttribute("aria-controls", pane.id);
+    pane.setAttribute("aria-labelledby", tab.id);
+    pane.innerHTML = views[view];
+    viewContainer.appendChild(pane);
   });
 
   projectList.appendChild(fragment);
