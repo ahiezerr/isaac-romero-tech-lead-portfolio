@@ -467,8 +467,124 @@ const projects = [
         height: 790
       }
     ]
+  },
+  {
+    title: "ADO MCP Orchestrator",
+    description: "Wraps Microsoft’s Azure DevOps MCP server for GitHub Copilot, adding explicit audit, dry-run, and enterprise safety boundaries around natural-language operations.",
+    category: "Developer tooling / release orchestration",
+    color: "#74cdb8",
+    stack: "TypeScript · Node.js · MCP · Azure DevOps",
+    galleryClass: "evidence-gallery--ado",
+    graphify: {
+      image: "assets/graphify/ado-mcp-orchestrator.png",
+      alt: "Sanitized Graphify community projection for the ADO MCP orchestrator.",
+      nodes: "89 nodes",
+      edges: "112 edges",
+      communities: "11 communities",
+      sizes: [18, 14, 13, 13, 12, 6, 5, 5],
+      layers: [
+        ["MCP implementation", "Configuration · proxy · audit events"],
+        ["Copilot boundary", "VS Code · interactive sign-in · tool registry"],
+        ["TypeScript contracts", "Strict compiler · modules · source layout"],
+        ["Release governance", "Readiness · migration · promotion gates"],
+        ["Runtime dependencies", "MCP SDK · Zod · environment config"],
+        ["Command lifecycle", "Build · test · lint · run"],
+        ["Developer toolchain", "TypeScript · Vitest · tsx"],
+        ["Published evidence", "GitHub Pages · Graphify · traceability"]
+      ],
+      links: [[1, 7, 1], [1, 3, 6], [4, 6, 1], [4, 5, 1], [1, 4, 1]]
+    },
+    decision: "Azure DevOps remains authoritative. The orchestrator forwards discovery tools, keeps credentials outside the project, writes audit events, and returns a blocked dry-run plan until readiness and mutation policies are implemented and explicitly approved.",
+    flowTitle: "Intent to guarded operation",
+    flowDescription: "A traceable MCP path that separates read-only discovery from any future enterprise mutation.",
+    steps: [
+      ["Ask in VS Code", "GitHub Copilot expresses a release or work-item intent in natural language."],
+      ["Register the contract", "The stdio MCP server exposes enterprise safety tools and forwards prefixed Azure DevOps tools."],
+      ["Authenticate interactively", "The wrapper launches Microsoft sign-in and avoids storing a PAT in the project."],
+      ["Correlate evidence", "The operation gathers work items, repositories, tests, migrations, pipelines, and environment state."],
+      ["Plan and confirm", "The current foundation emits an auditable dry-run and blocks mutation until every readiness gate and explicit confirmation are implemented."]
+    ],
+    architecture: [
+      [
+        ["GitHub Copilot", "Natural-language operator"],
+        ["VS Code MCP", "Stdio integration"]
+      ],
+      [
+        ["ADO MCP Orchestrator", "Tool registry · safety · audit", "emphasis"],
+        ["Dry-run Policy", "Readiness checks · explicit confirmation"]
+      ],
+      [
+        ["Azure DevOps MCP", "Boards · Repos · Tests · Pipelines"],
+        ["Graphify + Audit", "Architecture context · event trail"]
+      ]
+    ],
+    architectureGroups: [
+      ["Developer experience", "Copilot submits intent through the VS Code MCP contract"],
+      ["Protected orchestration boundary", "The wrapper owns forwarding, audit events, dry-run behavior, and future policy gates"],
+      ["Authoritative systems", "Azure DevOps supplies state while Graphify and audit data provide evidence and context"]
+    ],
+    screenshots: [
+      {
+        label: "VS Code MCP workspace",
+        image: "assets/screens/ado-mcp-vscode.png",
+        alt: "ADO MCP Orchestrator running beside GitHub Copilot in a VS Code workspace.",
+        caption: "The operator asks Copilot to analyze a work item; the orchestrator exposes Azure DevOps domains, safety gates, readiness findings, and a guarded UAT plan.",
+        width: 1008,
+        height: 645
+      },
+      {
+        label: "Guarded release workflow",
+        image: "assets/screens/ado-mcp-workflow.png",
+        alt: "Four-stage ADO MCP workflow from ask and correlation to explanation and approval.",
+        caption: "Every request moves through discovery, cross-system correlation, an explainable plan, and approval before a guarded operation can continue.",
+        width: 1120,
+        height: 781
+      },
+      {
+        label: "Work item and repro evidence",
+        image: "assets/screens/ado-mcp-work-item.png",
+        alt: "Azure DevOps work-item mockup with acceptance criteria, repro steps, commits, pull requests, tests, and migration trace.",
+        caption: "A single work item links board state, acceptance criteria, reproduction steps, commits, pull requests, test cases, and migration evidence.",
+        width: 1008,
+        height: 630
+      },
+      {
+        label: "Generated test coverage",
+        image: "assets/screens/ado-mcp-test-coverage.png",
+        alt: "Test evidence mockup for a payment retry scenario with an order, environment, token state, and expected correlation identifier.",
+        caption: "A reusable lab scenario ties the intended behavior to concrete test data and the expected correlation identifier.",
+        width: 493,
+        height: 519
+      },
+      {
+        label: "Promotion readiness gate",
+        image: "assets/screens/ado-mcp-promotion.png",
+        alt: "Release gate showing DEV passed, UAT ready, PROD blocked, and a superseded work-item finding.",
+        caption: "The promotion analysis blocks production when a superseding work item is not release-ready.",
+        width: 493,
+        height: 519
+      },
+      {
+        label: "Architecture and Graphify context",
+        image: "assets/screens/ado-mcp-architecture.png",
+        alt: "ADO MCP architecture view connecting Azure DevOps, pipelines, databases, the MCP orchestrator, and Graphify.",
+        caption: "The conceptual map places the orchestrator between Copilot intent and authoritative Azure DevOps, pipeline, database, and architecture evidence.",
+        width: 1120,
+        height: 1340
+      },
+      {
+        label: "Natural-language operations",
+        image: "assets/screens/ado-mcp-prompts.png",
+        alt: "Four natural-language prompt examples for work-item analysis, lab evidence, migration preparation, and promotion gating.",
+        caption: "Prompt examples show how operators request analysis, evidence generation, migration planning, and a dry-run promotion gate.",
+        width: 1120,
+        height: 729
+      }
+    ]
   }
 ];
+
+projects.unshift(projects.pop());
 
 const template = document.querySelector("#project-template");
 const projectList = document.querySelector("#project-list");
@@ -478,7 +594,7 @@ function createScreens(project) {
     return `<div class="evidence-gallery ${project.galleryClass || ""}">${project.screenshots.map((screen) => `
       <figure class="evidence-figure">
         <a href="${screen.image}" data-evidence-image aria-label="View full-size image: ${screen.label}">
-          <img src="${screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
+          <img src="${screen.thumbnail || screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
         </a>
         <figcaption>
           <span class="screen-label">${screen.label}</span>
@@ -610,11 +726,11 @@ function createGraphify(project) {
               const [x, y] = positions[index];
               const direction = index < 4 ? 1 : -1;
               const components = componentList.split(" · ");
-              const offsets = [[-92, 0], [0, direction * 24], [92, 0]];
               return `
                 <g class="graphify-children" data-parent="${index}" aria-hidden="true">
                   ${components.map((component, childIndex) => {
-                    const [dx, extraY] = offsets[childIndex];
+                    const dx = (childIndex - (components.length - 1) / 2) * 76;
+                    const extraY = childIndex === 0 || childIndex === components.length - 1 ? 0 : direction * 24;
                     const childY = y + direction * 130 + extraY;
                     const label = wrapLabel(component, 13);
                     return `
@@ -745,9 +861,9 @@ projects.forEach((project, index) => {
   card.style.setProperty("--project-color", project.color);
   card.id = `project-${index + 1}`;
   const menuLink = document.createElement("a");
-  menuLink.className = "list-group-item list-group-item-action";
+  menuLink.className = "list-group-item list-group-item-action rail-project-link";
   menuLink.href = `#${card.id}`;
-  menuLink.textContent = project.title;
+  menuLink.innerHTML = `<span class="rail-project-index">${String(index + 1).padStart(2, "0")}</span><span class="rail-project-name">${project.title}</span>`;
   document.querySelector("#portfolio-project-links").appendChild(menuLink);
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
@@ -757,8 +873,8 @@ projects.forEach((project, index) => {
   fragment.querySelector(".project-decision").textContent = project.decision;
 
   const views = {
-    screens: createScreens(project),
     flow: createFlow(project),
+    screens: createScreens(project),
     architecture: createArchitecture(project)
   };
   if (project.graphify) {
@@ -772,7 +888,7 @@ projects.forEach((project, index) => {
     const view = tab.dataset.view;
     const pane = document.createElement("div");
     pane.id = `${card.id}-${view}`;
-    pane.className = view === "screens" ? "tab-pane active show" : "tab-pane";
+    pane.className = view === "flow" ? "tab-pane active show" : "tab-pane";
     pane.setAttribute("role", "tabpanel");
     pane.tabIndex = 0;
     tab.id = `${pane.id}-tab`;
@@ -868,4 +984,23 @@ if (portfolioMenu && menuToggle && window.bootstrap?.Offcanvas) {
       window.bootstrap.Offcanvas.getOrCreateInstance(portfolioMenu).hide();
     });
   });
+  const menuLinks = [...portfolioMenu.querySelectorAll(".rail-parent, .rail-project-link")];
+  const sections = menuLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      menuLinks.forEach((link) => {
+        const active = link.getAttribute("href") === `#${visible.target.id}`;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, 0.15, 0.5] });
+    sections.forEach((section) => observer.observe(section));
+  }
 }

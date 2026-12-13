@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=mobile-menu-1">
+    <link rel="stylesheet" href="styles.css?v=menu-tree">
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true">
@@ -51,17 +51,25 @@
         </div>
         <div class="offcanvas-body">
           <nav class="rail-nav nav nav-pills flex-column" aria-label="Portfolio sections">
-            <a class="nav-link rail-parent" href="#top">Overview</a>
-            <a class="nav-link rail-parent" href="#capabilities">Capabilities</a>
+            <p class="rail-label">Portfolio</p>
+            <a class="nav-link rail-parent active" href="#top">
+              <span>Overview</span>
+            </a>
+            <a class="nav-link rail-parent" href="#capabilities">
+              <span>Capabilities</span>
+            </a>
             <details class="rail-group" open>
-              <summary class="rail-group-toggle"><span>Selected systems</span><span class="rail-chevron" aria-hidden="true"></span></summary>
+              <summary class="rail-group-toggle">
+                <span>Selected systems</span>
+                <span class="rail-group-meta"><span class="rail-count">05</span><span class="rail-chevron" aria-hidden="true"></span></span>
+              </summary>
               <div class="rail-group-content">
                 <a class="nav-link rail-parent rail-all-projects" href="#work">All projects</a>
                 <div class="list-group list-group-flush rail-subnav" id="portfolio-project-links"></div>
               </div>
             </details>
           </nav>
-          <p class="rail-mode">READING MODE<br>CASE INDEX</p>
+          <p class="rail-mode"><span class="rail-status-dot"></span>Reading mode · case index</p>
         </div>
       </aside>
       <div class="portfolio-main">
@@ -86,8 +94,8 @@
         <div class="hero-kicker">Selected technical decisions / 2026</div>
         <div class="hero-layout">
           <div class="hero-copy">
-            <h1 id="hero-title">Four systems.<br>Clear technical boundaries.</h1>
-            <p class="hero-description">Enterprise integrations, AI-assisted workflows, and production-minded .NET systems organized for fast technical review.</p>
+            <h1 id="hero-title">Five systems.<br>Clear technical boundaries.</h1>
+            <p class="hero-description">Enterprise integrations, AI-assisted workflows, developer tooling, and production-minded systems organized for fast technical review.</p>
             <a class="button button-primary" href="#work">
               Open the dossier
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
@@ -96,17 +104,18 @@
           <aside class="evidence-index" aria-label="Evidence index">
             <div class="index-header">
               <span>Evidence index</span>
-              <span>04 cases</span>
+              <span>05 cases</span>
             </div>
-            <a href="#project-1"><span>01</span><strong>Document Management Platform</strong><small>Human-reviewed document intelligence</small></a>
-            <a href="#project-2"><span>02</span><strong>AI-Assisted Quoting Platform</strong><small>Probabilistic intent, deterministic pricing</small></a>
-            <a href="#project-3"><span>03</span><strong>Fiscal Document Assistant</strong><small>Recoverable external integration</small></a>
-            <a href="#project-4"><span>04</span><strong>Restaurant Ordering & Payments</strong><small>Idempotent event reconciliation</small></a>
+            <a href="#project-1"><span>01</span><strong>ADO MCP Orchestrator</strong><small>Guarded Azure DevOps operations</small></a>
+            <a href="#project-2"><span>02</span><strong>Document Management Platform</strong><small>Human-reviewed document intelligence</small></a>
+            <a href="#project-3"><span>03</span><strong>AI-Assisted Quoting Platform</strong><small>Probabilistic intent, deterministic pricing</small></a>
+            <a href="#project-4"><span>04</span><strong>Fiscal Document Assistant</strong><small>Recoverable external integration</small></a>
+            <a href="#project-5"><span>05</span><strong>Restaurant Ordering & Payments</strong><small>Idempotent event reconciliation</small></a>
           </aside>
         </div>
         <div class="overview-summary">
           <div><span>Core strength</span><strong>System boundaries</strong><p>Interfaces, domain logic and state ownership stay visible.</p></div>
-            <div><span>Evidence</span><strong>30 captured views</strong><p>Client, operations, admin, payment, AI and XML workflows.</p></div>
+            <div><span>Evidence</span><strong>37 captured views</strong><p>Client, operations, admin, payment, AI, XML and release workflows.</p></div>
           <div><span>Role fit</span><strong>.NET Tech Lead</strong><p>Architecture, integration, automation and production delivery.</p></div>
         </div>
         <div class="capability-map" id="capabilities" aria-label="Capability map">
@@ -164,8 +173,8 @@
         </header>
         <div class="project-panel">
           <div class="nav nav-pills view-tabs" role="tablist" aria-label="Project evidence views">
-            <button class="nav-link view-tab active" type="button" role="tab" data-bs-toggle="pill" data-view="screens" aria-selected="true">Screens</button>
-            <button class="nav-link view-tab" type="button" role="tab" data-bs-toggle="pill" data-view="flow" aria-selected="false" tabindex="-1">Flow</button>
+            <button class="nav-link view-tab active" type="button" role="tab" data-bs-toggle="pill" data-view="flow" aria-selected="true">Flow</button>
+            <button class="nav-link view-tab" type="button" role="tab" data-bs-toggle="pill" data-view="screens" aria-selected="false" tabindex="-1">Screens</button>
             <button class="nav-link view-tab" type="button" role="tab" data-bs-toggle="pill" data-view="architecture" aria-selected="false" tabindex="-1">Architecture</button>
             <button class="nav-link view-tab" type="button" role="tab" data-bs-toggle="pill" data-view="graphify" aria-selected="false" tabindex="-1">Graphify</button>
           </div>
@@ -198,6 +207,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js?v=graphify-drilldown"></script>
+    <script src="script.js?v=ado-mcp"></script>
   </body>
 </html>
