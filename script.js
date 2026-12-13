@@ -565,6 +565,14 @@ const projects = [
         height: 913
       },
       {
+        label: "Investigate an error with a correlation ID",
+        image: "assets/screens/ado-mcp-log-investigation.png",
+        alt: "Illustrative Copilot request to investigate a fictional checkout error using a URL, date and correlation ID, then draft reproduction steps.",
+        caption: "An example request combines a reported error, URL parameters, timestamp and correlation ID to scope a log investigation and ask the reporter to confirm the proposed steps. Access and findings are not verified in this illustration.",
+        width: 1723,
+        height: 913
+      },
+      {
         label: "Clarify a report with the reporter",
         image: "assets/screens/ado-mcp-reporter-confirmation.png",
         alt: "Illustrative Copilot chat turns a brief work item and fictional URL into reproduction steps and a draft reporter mention.",
