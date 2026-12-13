@@ -565,60 +565,12 @@ const projects = [
         height: 913
       },
       {
-        label: "VS Code MCP workspace",
-        image: "assets/screens/ado-mcp-vscode.png",
-        alt: "ADO MCP Orchestrator running beside GitHub Copilot in a VS Code workspace.",
-        caption: "The operator asks Copilot to analyze a work item; the orchestrator exposes Azure DevOps domains, safety gates, readiness findings, and a guarded UAT plan.",
-        width: 1008,
-        height: 645
-      },
-      {
-        label: "Guarded release workflow",
-        image: "assets/screens/ado-mcp-workflow.png",
-        alt: "Four-stage ADO MCP workflow from ask and correlation to explanation and approval.",
-        caption: "Every request moves through discovery, cross-system correlation, an explainable plan, and approval before a guarded operation can continue.",
-        width: 1120,
-        height: 781
-      },
-      {
-        label: "Work item and repro evidence",
-        image: "assets/screens/ado-mcp-work-item.png",
-        alt: "Azure DevOps work-item mockup with acceptance criteria, repro steps, commits, pull requests, tests, and migration trace.",
-        caption: "A single work item links board state, acceptance criteria, reproduction steps, commits, pull requests, test cases, and migration evidence.",
-        width: 1008,
-        height: 630
-      },
-      {
-        label: "Generated test coverage",
-        image: "assets/screens/ado-mcp-test-coverage.png",
-        alt: "Test evidence mockup for a payment retry scenario with an order, environment, token state, and expected correlation identifier.",
-        caption: "A reusable lab scenario ties the intended behavior to concrete test data and the expected correlation identifier.",
-        width: 493,
-        height: 519
-      },
-      {
-        label: "Promotion readiness gate",
-        image: "assets/screens/ado-mcp-promotion.png",
-        alt: "Release gate showing DEV passed, UAT ready, PROD blocked, and a superseded work-item finding.",
-        caption: "The promotion analysis blocks production when a superseding work item is not release-ready.",
-        width: 493,
-        height: 519
-      },
-      {
-        label: "Architecture and Graphify context",
-        image: "assets/screens/ado-mcp-architecture.png",
-        alt: "ADO MCP architecture view connecting Azure DevOps, pipelines, databases, the MCP orchestrator, and Graphify.",
-        caption: "The conceptual map places the orchestrator between Copilot intent and authoritative Azure DevOps, pipeline, database, and architecture evidence.",
-        width: 1120,
-        height: 1340
-      },
-      {
-        label: "Natural-language operations",
-        image: "assets/screens/ado-mcp-prompts.png",
-        alt: "Four natural-language prompt examples for work-item analysis, lab evidence, migration preparation, and promotion gating.",
-        caption: "Prompt examples show how operators request analysis, evidence generation, migration planning, and a dry-run promotion gate.",
-        width: 1120,
-        height: 729
+        label: "Find test data for a work item",
+        image: "assets/screens/ado-mcp-test-data.png",
+        alt: "Illustrative Copilot chat showing fictional test data for work item 83838.",
+        caption: "A natural-language request finds example test data and explains how to use it for a work item. All values shown are fictional.",
+        width: 1723,
+        height: 913
       }
     ]
   }
