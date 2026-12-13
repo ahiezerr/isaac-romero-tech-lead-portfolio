@@ -526,19 +526,19 @@ const projects = [
     screenshots: [
       {
         label: "Copilot analyzes the report",
-        image: "assets/screens/ado-mcp-copilot-analysis.svg",
+        image: "assets/screens/ado-mcp-copilot-analysis.png",
         alt: "Illustrative Copilot chat analyzes work item 83838, reporter inputs and the likely affected application.",
         caption: "A natural-language request brings together the report, supplied inputs and project context to identify a likely application and prepare a reproduction draft for review.",
-        width: 1440,
-        height: 900
+        width: 1722,
+        height: 913
       },
       {
-        label: "Self-contained reproduction draft",
-        image: "assets/screens/ado-mcp-copilot-repro.svg",
-        alt: "Illustrative numbered reproduction steps with fictional environment, URL, test data, expected and observed results.",
-        caption: "The proposed steps include a fictional test URL, sample data, expected and observed behavior, and a clearly identified application hypothesis.",
-        width: 1440,
-        height: 1000
+        label: "Reproduction steps in Azure Boards",
+        image: "assets/screens/ado-mcp-copilot-repro.png",
+        alt: "Illustrative Azure Boards work item with numbered reproduction steps, fictional test data and expected and observed results.",
+        caption: "An illustrative Azure Boards work item presents the steps, test URL, example order, expected outcome and the application to verify.",
+        width: 1754,
+        height: 897
       },
       {
         label: "VS Code MCP workspace",
