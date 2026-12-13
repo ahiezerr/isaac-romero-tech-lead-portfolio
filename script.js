@@ -558,12 +558,14 @@ if (window.bootstrap?.Modal) {
   const modal = window.bootstrap.Modal.getOrCreateInstance(evidenceModal);
   const title = evidenceModal.querySelector("#evidence-title");
   const image = evidenceModal.querySelector("#evidence-image");
+  const stage = evidenceModal.querySelector(".evidence-modal-stage");
   const position = evidenceModal.querySelector("#evidence-position");
   const previous = evidenceModal.querySelector("#evidence-previous");
   const next = evidenceModal.querySelector("#evidence-next");
   let images = [];
   let current = 0;
   let opener;
+  let swipeStart;
 
   function showImage(index) {
     current = (index + images.length) % images.length;
@@ -586,6 +588,23 @@ if (window.bootstrap?.Modal) {
   });
   previous.addEventListener("click", () => showImage(current - 1));
   next.addEventListener("click", () => showImage(current + 1));
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !event.isPrimary || images.length < 2) return;
+    swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (swipeStart?.id !== event.pointerId) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showImage(current + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("lostpointercapture", (event) => {
+    if (swipeStart?.id === event.pointerId) swipeStart = undefined;
+  });
   evidenceModal.addEventListener("hidden.bs.modal", () => {
     image.removeAttribute("src");
     opener?.focus();

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=mobile-layout">
+    <link rel="stylesheet" href="styles.css?v=swipe-gallery">
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true">
@@ -180,8 +180,8 @@
             <h2 class="modal-title fs-5" id="evidence-title"></h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <div class="modal-body">
-            <img id="evidence-image" class="evidence-modal-image" alt="">
+          <div class="modal-body evidence-modal-stage">
+            <img id="evidence-image" class="evidence-modal-image" alt="" draggable="false">
           </div>
           <div class="modal-footer justify-content-between">
             <button type="button" class="btn btn-outline-light" id="evidence-previous">← Previous</button>
@@ -193,6 +193,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js?v=evidence-modal"></script>
+    <script src="script.js?v=swipe-gallery"></script>
   </body>
 </html>
