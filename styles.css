@@ -43,7 +43,7 @@ button { color: inherit; }
 .portfolio-frame { min-height: 100vh; }
 .floating-menu-toggle {
   position: fixed;
-  z-index: 1055;
+  z-index: 1030;
   top: 16px;
   left: 16px;
   min-height: 42px;
@@ -349,8 +349,21 @@ h1 {
 footer { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line-strong); color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 11px; }
 
 @media (max-width: 900px) {
-  .floating-menu-toggle { top: 12px; left: 12px; }
-  .site-header { width: min(calc(100% - 32px), var(--max)); grid-template-columns: 1fr 1fr; }
+  .floating-menu-toggle { position: static; z-index: auto; min-height: 44px; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    padding-inline: 16px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    background: var(--bg);
+  }
+  .site-header nav { gap: 12px; }
+  main, .work-section, .project-card, .capability-map { scroll-margin-top: 72px; }
+  .section-rail { --bs-offcanvas-width: min(300px, 100%); }
+  .section-rail .rail-parent, .section-rail .rail-subnav .list-group-item { min-height: 44px; }
   .site-header > span { display: none; }
   .hero, .work-section, .cta-section, footer { width: min(calc(100% - 32px), var(--max)); }
   .hero { padding-top: 56px; }
@@ -372,7 +385,14 @@ footer { height: 80px; display: flex; align-items: center; justify-content: spac
 
 @media (max-width: 560px) {
   .site-header { min-height: 56px; }
-  nav a:first-child { display: none; }
+  .site-header nav > a:first-child { display: none; }
+  .view-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .view-tabs .view-tab { min-height: 44px; padding: 4px; overflow-wrap: anywhere; }
   h1 { font-size: 48px; }
   .hero-description { font-size: 16px; line-height: 24px; }
   .button { width: 100%; justify-content: space-between; }
