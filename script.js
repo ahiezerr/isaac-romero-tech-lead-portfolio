@@ -391,52 +391,6 @@ const projects = [
         height: 790
       }
     ]
-  },
-  {
-    title: "Offline Lyrics & Playback Sync",
-    description: "Finds time-coded lyrics, synchronizes them with playback, and saves lyrics and timing adjustments for offline use.",
-    category: "Multiplatform product / offline UX",
-    color: "#74cdb8",
-    stack: ".NET MAUI · LRCLIB · Local storage",
-    decision: "The experience degrades gracefully: online search improves discovery, while downloaded lyric files, timestamps, manual offsets, and playback synchronization remain available offline.",
-    flowTitle: "Search, sync, adjust, and retain offline",
-    flowDescription: "A local-first mobile experience centered on time-aligned lyrics and user correction.",
-    steps: [
-      ["Search for lyrics", "Track metadata is used to discover synchronized content from LRCLIB."],
-      ["Read time-coded lyrics", "LRC content is parsed into timestamped lines for synchronized display."],
-      ["Adjust the offset", "The user corrects any global drift while the UI preserves a responsive playback experience."],
-      ["Persist locally", "Validated lyrics and synchronization settings are stored for offline use."],
-      ["Resume without a network", "A later session can load cached content and continue with the saved offset."]
-    ],
-    architecture: [
-      [
-        [".NET MAUI UI", "Search · playback · offset controls"],
-        ["Platform Services", "Files · lifecycle · storage"]
-      ],
-      [
-        ["Lyrics Domain", "LRC parsing · timing · sync", "emphasis"],
-        ["Local Repository", "Cache · preferences"]
-      ],
-      [
-        ["LRCLIB", "Online lyric discovery"],
-        ["Local LRC Files", "Offline content"]
-      ]
-    ],
-    architectureGroups: [
-      ["Player surfaces", "Search, playback, and timing controls are available in the desktop and mobile app"],
-      ["Lyrics and timing logic", "LRC parsing and user timing adjustments drive the synchronized view"],
-      ["Discovery and offline storage", "Online results can be retained locally for later playback"]
-    ],
-    screenshots: [
-      {
-        label: "Local audio library",
-        image: "assets/screens/lyrics-local-library.jpg",
-        alt: "The Windows karaoke app’s local library displays a single synthetic track named Portfolio Demo.",
-        caption: "The Windows app’s library shows a locally imported synthetic audio track ready to open in the karaoke player.",
-        width: 1139,
-        height: 586
-      }
-    ]
   }
 ];
 
