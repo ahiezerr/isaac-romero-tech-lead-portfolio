@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=project-pills">
+    <link rel="stylesheet" href="styles.css?v=evidence-modal">
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true">
@@ -173,7 +173,26 @@
       </article>
     </template>
 
+    <div class="modal fade" id="evidence-modal" tabindex="-1" aria-labelledby="evidence-title" data-bs-theme="dark">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="evidence-title"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <img id="evidence-image" class="evidence-modal-image" alt="">
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-light" id="evidence-previous">← Previous</button>
+            <span id="evidence-position" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-light" id="evidence-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js?v=project-pills"></script>
+    <script src="script.js?v=evidence-modal"></script>
   </body>
 </html>

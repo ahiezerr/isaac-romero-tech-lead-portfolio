@@ -430,7 +430,7 @@ function createScreens(project) {
   if (project.screenshots.every((screen) => screen.image)) {
     return `<div class="evidence-gallery">${project.screenshots.map((screen) => `
       <figure class="evidence-figure">
-        <a href="${screen.image}" aria-label="View full-size image: ${screen.label}">
+        <a href="${screen.image}" data-evidence-image aria-label="View full-size image: ${screen.label}">
           <img src="${screen.image}" width="${screen.width}" height="${screen.height}" alt="${screen.alt}" loading="lazy">
         </a>
         <figcaption>
@@ -552,6 +552,45 @@ projects.forEach((project, index) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const evidenceModal = document.querySelector("#evidence-modal");
+if (window.bootstrap?.Modal) {
+  const modal = window.bootstrap.Modal.getOrCreateInstance(evidenceModal);
+  const title = evidenceModal.querySelector("#evidence-title");
+  const image = evidenceModal.querySelector("#evidence-image");
+  const position = evidenceModal.querySelector("#evidence-position");
+  const previous = evidenceModal.querySelector("#evidence-previous");
+  const next = evidenceModal.querySelector("#evidence-next");
+  let images = [];
+  let current = 0;
+  let opener;
+
+  function showImage(index) {
+    current = (index + images.length) % images.length;
+    const link = images[current];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    title.textContent = link.closest("figure").querySelector(".screen-label").textContent;
+    position.textContent = `${current + 1} / ${images.length}`;
+    previous.hidden = next.hidden = images.length < 2;
+  }
+
+  projectList.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-evidence-image]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    images = Array.from(link.closest(".evidence-gallery").querySelectorAll("[data-evidence-image]"));
+    showImage(images.indexOf(link));
+    modal.show(link);
+  });
+  previous.addEventListener("click", () => showImage(current - 1));
+  next.addEventListener("click", () => showImage(current + 1));
+  evidenceModal.addEventListener("hidden.bs.modal", () => {
+    image.removeAttribute("src");
+    opener?.focus();
+  });
+}
 
 const portfolioMenu = document.querySelector("#portfolio-menu");
 const menuToggle = document.querySelector(".floating-menu-toggle");
