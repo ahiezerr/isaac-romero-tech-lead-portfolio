@@ -565,6 +565,14 @@ const projects = [
         height: 913
       },
       {
+        label: "Clarify a report with the reporter",
+        image: "assets/screens/ado-mcp-reporter-confirmation.png",
+        alt: "Illustrative Copilot chat turns a brief work item and fictional URL into reproduction steps and a draft reporter mention.",
+        caption: "A natural-language request uses a brief report and example URL to draft reproduction steps and ask the reporter for confirmation. The comment is not posted.",
+        width: 1722,
+        height: 913
+      },
+      {
         label: "Find test data for a work item",
         image: "assets/screens/ado-mcp-test-data.png",
         alt: "Illustrative Copilot chat showing fictional test data for work item 83838.",
