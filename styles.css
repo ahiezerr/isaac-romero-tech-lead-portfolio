@@ -488,12 +488,11 @@ footer { height: 80px; display: flex; align-items: center; justify-content: spac
   .graphify-detail > div { justify-content: flex-start; }
   .graphify-figure figcaption { flex-direction: column; }
   .graphify-figure figcaption span { text-align: left; }
-  .evidence-gallery--restaurant { grid-template-columns: 1fr; }
-  .evidence-gallery--restaurant .evidence-figure a { min-height: 220px; }
-  .evidence-gallery--restaurant .evidence-figure img { height: 204px; }
-  .evidence-gallery--ado { grid-template-columns: 1fr; }
-  .evidence-gallery--ado .evidence-figure a { min-height: 280px; }
-  .evidence-gallery--ado .evidence-figure img { height: 264px; }
+  .evidence-gallery, .evidence-gallery--restaurant, .evidence-gallery--ado { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .evidence-gallery--restaurant .evidence-figure a, .evidence-gallery--ado .evidence-figure a { min-height: 0; display: block; }
+  .evidence-gallery .evidence-figure img, .evidence-gallery--restaurant .evidence-figure img, .evidence-gallery--ado .evidence-figure img { height: 110px; object-fit: contain; }
+  .evidence-figure figcaption { padding: 8px; }
+  .evidence-figure figcaption p { font-size: 12px; line-height: 1.35; }
   h1 { font-size: 48px; }
   .hero-description { font-size: 16px; line-height: 24px; }
   .button { width: 100%; justify-content: space-between; }
