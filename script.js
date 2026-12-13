@@ -213,6 +213,7 @@ const projects = [
   },
   {
     title: "Fiscal Document Automation",
+    graphify: true,
     description: "Retrieves Mexican electronic invoices in bulk, tracks download requests, and imports validated XML for review.",
     category: "Enterprise integration / fiscal compliance",
     color: "#74cdb8",
@@ -525,6 +526,27 @@ function createArchitecture(project) {
     </div>`;
 }
 
+function createGraphify() {
+  return `
+    <section class="graphify-case">
+      <h4>Repository navigation with Graphify</h4>
+      <p>I use Graphify with GitHub Copilot to trace dependencies and locate the relevant files before asking for a change. Passing that smaller set of files to Copilot can reduce input-token use. I have not benchmarked the savings for this project.</p>
+      <figure class="graphify-figure" aria-label="Four fiscal services reference a shared SOAP transport">
+        <figcaption>Fiscal integration dependency graph</figcaption>
+        <ul class="graphify-nodes">
+          <li>Authentication</li>
+          <li>Download request</li>
+          <li>Status verification</li>
+          <li>Package download</li>
+        </ul>
+        <p class="graphify-edges">↓ All four reference ↓</p>
+        <div class="graphify-hub">Shared SOAP client</div>
+      </figure>
+      <p class="graphify-note">Public excerpt of four relationships extracted by Graphify. Component names are generalized.</p>
+      <p class="graphify-note"><a href="https://github.com/Graphify-Labs/graphify">Graphify on GitHub</a></p>
+    </section>`;
+}
+
 projects.forEach((project, index) => {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector(".project-card");
@@ -549,6 +571,13 @@ projects.forEach((project, index) => {
     flow: createFlow(project),
     architecture: createArchitecture(project)
   };
+  if (project.graphify) {
+    card.querySelector(".view-tabs").classList.add("view-tabs-with-graph");
+    views.graphify = createGraphify();
+  } else {
+    card.querySelector('[data-view="graphify"]').remove();
+  }
+
   card.querySelectorAll(".view-tab").forEach((tab) => {
     const view = tab.dataset.view;
     const pane = document.createElement("div");
