@@ -525,6 +525,22 @@ const projects = [
     ],
     screenshots: [
       {
+        label: "Copilot analyzes the report",
+        image: "assets/screens/ado-mcp-copilot-analysis.svg",
+        alt: "Illustrative Copilot chat analyzes work item 83838, reporter inputs and the likely affected application.",
+        caption: "A natural-language request brings together the report, supplied inputs and project context to identify a likely application and prepare a reproduction draft for review.",
+        width: 1440,
+        height: 900
+      },
+      {
+        label: "Self-contained reproduction draft",
+        image: "assets/screens/ado-mcp-copilot-repro.svg",
+        alt: "Illustrative numbered reproduction steps with fictional environment, URL, test data, expected and observed results.",
+        caption: "The proposed steps include a fictional test URL, sample data, expected and observed behavior, and a clearly identified application hypothesis.",
+        width: 1440,
+        height: 1000
+      },
+      {
         label: "VS Code MCP workspace",
         image: "assets/screens/ado-mcp-vscode.png",
         alt: "ADO MCP Orchestrator running beside GitHub Copilot in a VS Code workspace.",
