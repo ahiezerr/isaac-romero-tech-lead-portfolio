@@ -257,11 +257,11 @@ const projects = [
       },
       {
         label: "Local XML import",
-        image: "assets/screens/tax-xml-import.jpg",
+        image: "assets/screens/tax-xml-import-desktop.jpg",
         alt: "CFDI XML import form with a folder picker and no files selected.",
         caption: "The import screen accepts electronic invoices already available as XML files.",
-        width: 752,
-        height: 402
+        width: 928,
+        height: 460
       },
       {
         label: "Monthly fiscal dashboard",
