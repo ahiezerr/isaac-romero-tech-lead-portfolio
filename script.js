@@ -264,6 +264,22 @@ const projects = [
         height: 460
       },
       {
+        label: "Pending invoices and suggested matches",
+        image: "assets/screens/fiscal-pending-invoices.jpg",
+        alt: "Demo view listing invoices to receive and issue, with a suggested match awaiting confirmation.",
+        caption: "Labeled demo data illustrates overdue invoices, upcoming commitments, and a suggested match that the user confirms before closing an item.",
+        width: 1652,
+        height: 944
+      },
+      {
+        label: "Cash position and transactions",
+        image: "assets/screens/fiscal-cash-movements.jpg",
+        alt: "Demo cash position with available funds, tax reserves, cash, and a table of classified transactions.",
+        caption: "Demo data shows how the app separates available funds, tax reserves, and cash, and flags the tax treatment of recent transactions.",
+        width: 1640,
+        height: 896
+      },
+      {
         label: "Monthly fiscal dashboard",
         image: "assets/screens/fiscal-real-dashboard.png",
         alt: "Real fiscal dashboard with monthly ISR, IVA, available funds, and follow-up items; internal branding removed.",
