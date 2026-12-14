@@ -243,8 +243,10 @@ h1 {
 .capability-map > div strong { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 12px; line-height: 16px; font-weight: 400; }
 .capability-map i { height: 1px; background: var(--line-strong); }
 
-.work-section { padding: 112px 0 96px; }
-.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
+.work-section { padding: 36px 0 96px; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.section-heading h1 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em; }
+.section-heading .eyebrow { margin-bottom: 8px; }
 .section-heading h2, .cta-section h2 { margin: 0; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.04em; font-weight: 500; }
 .section-heading h2 span, .cta-section h2 span { color: var(--muted); }
 .section-heading > p { max-width: 410px; margin-bottom: 4px; color: var(--secondary); font-size: 14px; line-height: 22px; }
@@ -466,7 +468,7 @@ footer { height: 80px; display: flex; align-items: center; justify-content: spac
   h1 { font-size: clamp(52px, 13vw, 76px); }
   .capability-map { grid-template-columns: 1fr; }
   .capability-map i { width: 48px; }
-  .work-section { padding-top: 96px; }
+  .work-section { padding-top: 28px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 20px; }
   .project-summary { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
   .project-stack { display: none; }
