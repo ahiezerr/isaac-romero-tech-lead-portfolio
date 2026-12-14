@@ -983,7 +983,7 @@ if (window.bootstrap?.Modal) {
 
 const projectTabs = [...document.querySelectorAll(".project-selector")];
 const projectCards = [...projectList.querySelectorAll(".project-card")];
-function selectProject(index, scroll = false) {
+function selectProject(index) {
   if (index < 0 || index >= projectCards.length) return;
   projectTabs.forEach((tab, i) => {
     tab.classList.toggle("active", i === index);
@@ -991,12 +991,11 @@ function selectProject(index, scroll = false) {
     tab.tabIndex = i === index ? 0 : -1;
     projectCards[i].hidden = i !== index;
   });
-  if (scroll) projectCards[index].scrollIntoView({ behavior: "smooth", block: "start" });
 }
 projectTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
     history.replaceState(null, "", `#project-${index + 1}`);
-    selectProject(index, true);
+    selectProject(index);
   });
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
