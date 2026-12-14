@@ -936,6 +936,7 @@ if (window.bootstrap?.Modal) {
   let current = 0;
   let opener;
   let swipeStart;
+  let ignoreStageClick = false;
 
   function showImage(index) {
     current = (index + images.length) % images.length;
@@ -959,6 +960,7 @@ if (window.bootstrap?.Modal) {
   previous.addEventListener("click", () => showImage(current - 1));
   next.addEventListener("click", () => showImage(current + 1));
   stage.addEventListener("pointerdown", (event) => {
+    ignoreStageClick = false;
     if (event.pointerType !== "touch" || !event.isPrimary || images.length < 2) return;
     swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
     stage.setPointerCapture(event.pointerId);
@@ -969,8 +971,20 @@ if (window.bootstrap?.Modal) {
     const dy = event.clientY - swipeStart.y;
     swipeStart = undefined;
     if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      ignoreStageClick = true;
       showImage(current + (dx < 0 ? 1 : -1));
     }
+  });
+  stage.addEventListener("click", (event) => {
+    if (ignoreStageClick) { ignoreStageClick = false; return; }
+    if (!image.naturalWidth || !image.naturalHeight) return;
+    const bounds = image.getBoundingClientRect();
+    const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    const left = bounds.left + (bounds.width - width) / 2;
+    const top = bounds.top + (bounds.height - height) / 2;
+    if (event.clientX < left || event.clientX > left + width || event.clientY < top || event.clientY > top + height) modal.hide();
   });
   stage.addEventListener("lostpointercapture", (event) => {
     if (swipeStart?.id === event.pointerId) swipeStart = undefined;
