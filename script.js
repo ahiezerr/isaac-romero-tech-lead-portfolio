@@ -868,11 +868,16 @@ projects.forEach((project, index) => {
 
   card.style.setProperty("--project-color", project.color);
   card.id = `project-${index + 1}`;
-  const menuLink = document.createElement("a");
-  menuLink.className = "list-group-item list-group-item-action rail-project-link";
-  menuLink.href = `#${card.id}`;
-  menuLink.innerHTML = `<span class="rail-project-index">${String(index + 1).padStart(2, "0")}</span><span class="rail-project-name">${project.title}</span>`;
-  document.querySelector("#portfolio-project-links").appendChild(menuLink);
+  const tab = document.createElement("button");
+  tab.type = "button";
+  tab.className = "project-selector";
+  tab.id = `project-selector-${index + 1}`;
+  tab.textContent = project.title;
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", card.id);
+  document.querySelector("#project-tabs").appendChild(tab);
+  card.setAttribute("role", "tabpanel");
+  card.setAttribute("aria-labelledby", tab.id);
   fragment.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
   fragment.querySelector(".project-category").textContent = project.category;
   fragment.querySelector(".project-title").textContent = project.title;
@@ -976,39 +981,38 @@ if (window.bootstrap?.Modal) {
   });
 }
 
-const portfolioMenu = document.querySelector("#portfolio-menu");
-const menuToggle = document.querySelector(".floating-menu-toggle");
-if (portfolioMenu && menuToggle && window.bootstrap?.Offcanvas) {
-  portfolioMenu.addEventListener("show.bs.offcanvas", () => {
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Hide portfolio menu");
+const projectTabs = [...document.querySelectorAll(".project-selector")];
+const projectCards = [...projectList.querySelectorAll(".project-card")];
+function selectProject(index, scroll = false) {
+  if (index < 0 || index >= projectCards.length) return;
+  projectTabs.forEach((tab, i) => {
+    tab.classList.toggle("active", i === index);
+    tab.setAttribute("aria-selected", String(i === index));
+    tab.tabIndex = i === index ? 0 : -1;
+    projectCards[i].hidden = i !== index;
   });
-  portfolioMenu.addEventListener("hide.bs.offcanvas", () => {
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Show portfolio menu");
-  });
-  portfolioMenu.querySelectorAll("a[href^='#']").forEach((link) => {
-    link.addEventListener("click", () => {
-      window.bootstrap.Offcanvas.getOrCreateInstance(portfolioMenu).hide();
-    });
-  });
-  const menuLinks = [...portfolioMenu.querySelectorAll(".rail-parent, .rail-project-link")];
-  const sections = menuLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      menuLinks.forEach((link) => {
-        const active = link.getAttribute("href") === `#${visible.target.id}`;
-        link.classList.toggle("active", active);
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, 0.15, 0.5] });
-    sections.forEach((section) => observer.observe(section));
-  }
+  if (scroll) projectCards[index].scrollIntoView({ behavior: "smooth", block: "start" });
 }
+projectTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => {
+    history.replaceState(null, "", `#project-${index + 1}`);
+    selectProject(index, true);
+  });
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? projectTabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + projectTabs.length) % projectTabs.length;
+    projectTabs[next].focus();
+    projectTabs[next].click();
+  });
+});
+function selectHashProject(event) {
+  const match = location.hash.match(/^#project-(\d+)(?:-|$)/);
+  if (!match) return;
+  const index = Number(match[1]) - 1;
+  selectProject(index);
+  if (event && projectCards[index]) requestAnimationFrame(() => projectCards[index].scrollIntoView({ block: "start" }));
+}
+window.addEventListener("hashchange", selectHashProject);
+selectProject(0);
+selectHashProject();
